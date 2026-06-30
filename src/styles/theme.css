@@ -101,7 +101,7 @@ body {
 #header nav a,
 .site-nav a {
   font-family: "Zen Kaku Gothic New", sans-serif;
-  font-weight: 300;
+  font-weight: 500;
   font-size: 0.72rem;
   letter-spacing: 0.25em;
   color: var(--color-gray);
@@ -155,7 +155,7 @@ body {
 
 .btn-reserve {
   font-family: "Zen Kaku Gothic New", sans-serif;
-  font-weight: 300;
+  font-weight: 500;
   font-size: 0.65rem;
   letter-spacing: 0.3em;
   color: var(--color-white);
