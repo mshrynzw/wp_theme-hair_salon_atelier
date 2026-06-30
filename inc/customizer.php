@@ -1,0 +1,432 @@
+<?php
+/**
+ * 外観 > カスタマイズ: 店舗情報・ヒーロー・Statement・SNS・予約 URL ほか
+ *
+ * @package hair-salon-atelier
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * カスタマイザー登録。
+ *
+ * @param WP_Customize_Manager $wp_customize Manager。
+ */
+function atelier_customize_register( $wp_customize ) {
+	/* -----------------------------------------------------------------
+	 * Section: ヒーロー
+	 * -----------------------------------------------------------------*/
+	$wp_customize->add_section(
+		'atelier_hero',
+		array(
+			'title'       => __( 'フロント: ヒーロー', 'hair-salon-atelier' ),
+			'description' => __( 'トップページ上部のメインビジュアル・コピーを設定します。', 'hair-salon-atelier' ),
+			'priority'    => 35,
+		)
+	);
+
+	$hero_settings = array(
+		'atelier_hero_eyebrow'   => array(
+			'default' => atelier_default( 'atelier_hero_eyebrow' ),
+			'label'   => __( '小見出し', 'hair-salon-atelier' ),
+			'type'    => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'atelier_hero_title_html' => array(
+			'default' => atelier_default( 'atelier_hero_title_html' ),
+			'label'   => __( '見出し（改行可・<em> 使用可）', 'hair-salon-atelier' ),
+			'type'    => 'textarea',
+			'sanitize' => 'atelier_sanitize_inline_html',
+		),
+		'atelier_hero_subtitle'  => array(
+			'default' => atelier_default( 'atelier_hero_subtitle' ),
+			'label'   => __( 'サブ本文（改行可）', 'hair-salon-atelier' ),
+			'type'    => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'atelier_hero_cta_primary_label'   => array(
+			'default' => atelier_default( 'atelier_hero_cta_primary_label' ),
+			'label'   => __( '主 CTA ラベル', 'hair-salon-atelier' ),
+			'type'    => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'atelier_hero_cta_secondary_label' => array(
+			'default' => atelier_default( 'atelier_hero_cta_secondary_label' ),
+			'label'   => __( '副 CTA ラベル（GALLERY へのリンク）', 'hair-salon-atelier' ),
+			'type'    => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+	);
+	foreach ( $hero_settings as $id => $cfg ) {
+		atelier_customize_add( $wp_customize, 'atelier_hero', $id, $cfg );
+	}
+
+	$wp_customize->add_setting(
+		'atelier_hero_image',
+		array(
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'atelier_hero_image',
+			array(
+				'label'     => __( 'ヒーロー画像', 'hair-salon-atelier' ),
+				'section'   => 'atelier_hero',
+				'mime_type' => 'image',
+			)
+		)
+	);
+
+	/* -----------------------------------------------------------------
+	 * Section: サブヒーロー / Statement
+	 * -----------------------------------------------------------------*/
+	$wp_customize->add_section(
+		'atelier_statement',
+		array(
+			'title'    => __( 'フロント: サブヒーロー', 'hair-salon-atelier' ),
+			'priority' => 36,
+		)
+	);
+
+	$statement_settings = array(
+		'atelier_statement_eyebrow' => array(
+			'default'  => atelier_default( 'atelier_statement_eyebrow' ),
+			'label'    => __( '小見出し', 'hair-salon-atelier' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'atelier_statement_title_html' => array(
+			'default'  => atelier_default( 'atelier_statement_title_html' ),
+			'label'    => __( '見出し（改行可・<em> 可）', 'hair-salon-atelier' ),
+			'type'     => 'textarea',
+			'sanitize' => 'atelier_sanitize_inline_html',
+		),
+		'atelier_statement_body'    => array(
+			'default'  => atelier_default( 'atelier_statement_body' ),
+			'label'    => __( '本文（改行2つで段落、1つで <br>）', 'hair-salon-atelier' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+	);
+	foreach ( $statement_settings as $id => $cfg ) {
+		atelier_customize_add( $wp_customize, 'atelier_statement', $id, $cfg );
+	}
+
+	/* -----------------------------------------------------------------
+	 * Section: 店舗情報（フッターおよび予約 CTA に共通利用）
+	 * -----------------------------------------------------------------*/
+	$wp_customize->add_section(
+		'atelier_shop',
+		array(
+			'title'       => __( '店舗情報', 'hair-salon-atelier' ),
+			'description' => __( 'フッター・予約 CTA・モーダルで使う住所・電話・営業時間など。', 'hair-salon-atelier' ),
+			'priority'    => 37,
+		)
+	);
+
+	$shop_settings = array(
+		'atelier_shop_zip'      => array(
+			'default'  => atelier_default( 'atelier_shop_zip' ),
+			'label'    => __( '郵便番号', 'hair-salon-atelier' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'atelier_shop_address'  => array(
+			'default'  => atelier_default( 'atelier_shop_address' ),
+			'label'    => __( '住所（改行可）', 'hair-salon-atelier' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'atelier_shop_phone'    => array(
+			'default'  => atelier_default( 'atelier_shop_phone' ),
+			'label'    => __( '電話番号（表示用）', 'hair-salon-atelier' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'atelier_shop_email'    => array(
+			'default'  => atelier_default( 'atelier_shop_email' ),
+			'label'    => __( 'メールアドレス', 'hair-salon-atelier' ),
+			'type'     => 'email',
+			'sanitize' => 'sanitize_email',
+		),
+		'atelier_shop_hours'    => array(
+			'default'  => atelier_default( 'atelier_shop_hours' ),
+			'label'    => __( '営業時間（改行可）', 'hair-salon-atelier' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'atelier_shop_hours_short'    => array(
+			'default'  => atelier_default( 'atelier_shop_hours_short' ),
+			'label'    => __( '営業時間（1行短縮版・CTA / モーダル用）', 'hair-salon-atelier' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'atelier_shop_owner'    => array(
+			'default'  => atelier_default( 'atelier_shop_owner' ),
+			'label'    => __( '店主', 'hair-salon-atelier' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'atelier_shop_access'   => array(
+			'default'  => atelier_default( 'atelier_shop_access' ),
+			'label'    => __( 'アクセス（改行可）', 'hair-salon-atelier' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'atelier_shop_tagline'  => array(
+			'default'  => atelier_default( 'atelier_shop_tagline' ),
+			'label'    => __( 'フッターのタグライン', 'hair-salon-atelier' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'atelier_shop_map_embed_url'   => array(
+			'default'  => atelier_default( 'atelier_shop_map_embed_url' ),
+			'label'    => __( 'Google マップ埋め込み URL（iframe の src）', 'hair-salon-atelier' ),
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
+	);
+	foreach ( $shop_settings as $id => $cfg ) {
+		atelier_customize_add( $wp_customize, 'atelier_shop', $id, $cfg );
+	}
+
+	/* -----------------------------------------------------------------
+	 * Section: SNS
+	 * -----------------------------------------------------------------*/
+	$wp_customize->add_section(
+		'atelier_sns',
+		array(
+			'title'    => __( 'SNS', 'hair-salon-atelier' ),
+			'priority' => 38,
+		)
+	);
+
+	$sns_settings = array(
+		'atelier_sns_instagram_url' => array(
+			'default'  => atelier_default( 'atelier_sns_instagram_url' ),
+			'label'    => 'Instagram URL',
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
+		'atelier_sns_twitter_url' => array(
+			'default'  => atelier_default( 'atelier_sns_twitter_url' ),
+			'label'    => 'X (Twitter) URL',
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
+		'atelier_sns_youtube_url' => array(
+			'default'  => atelier_default( 'atelier_sns_youtube_url' ),
+			'label'    => 'YouTube URL',
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
+		'atelier_sns_line_url'    => array(
+			'default'  => atelier_default( 'atelier_sns_line_url' ),
+			'label'    => __( 'LINE 公式アカウント URL', 'hair-salon-atelier' ),
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
+	);
+	foreach ( $sns_settings as $id => $cfg ) {
+		atelier_customize_add( $wp_customize, 'atelier_sns', $id, $cfg );
+	}
+
+	/* -----------------------------------------------------------------
+	 * Section: 予約
+	 * -----------------------------------------------------------------*/
+	$wp_customize->add_section(
+		'atelier_reserve',
+		array(
+			'title'       => __( '予約', 'hair-salon-atelier' ),
+			'description' => __( '予約モーダルから飛ばす外部予約サービスのリンクを設定します。', 'hair-salon-atelier' ),
+			'priority'    => 39,
+		)
+	);
+
+	$reserve_settings = array(
+		'atelier_reserve_hotpepper_url' => array(
+			'default'  => atelier_default( 'atelier_reserve_hotpepper_url' ),
+			'label'    => __( 'HOT PEPPER Beauty URL', 'hair-salon-atelier' ),
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
+		'atelier_reserve_subtitle' => array(
+			'default'  => atelier_default( 'atelier_reserve_subtitle' ),
+			'label'    => __( '予約モーダル サブ文', 'hair-salon-atelier' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'atelier_reserve_cta_lead' => array(
+			'default'  => atelier_default( 'atelier_reserve_cta_lead' ),
+			'label'    => __( '予約 CTA セクション リード文（改行可）', 'hair-salon-atelier' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+	);
+	foreach ( $reserve_settings as $id => $cfg ) {
+		atelier_customize_add( $wp_customize, 'atelier_reserve', $id, $cfg );
+	}
+
+	/* -----------------------------------------------------------------
+	 * Section: フッター
+	 * -----------------------------------------------------------------*/
+	$wp_customize->add_section(
+		'atelier_footer',
+		array(
+			'title'    => __( 'フッター', 'hair-salon-atelier' ),
+			'priority' => 40,
+		)
+	);
+
+	atelier_customize_add(
+		$wp_customize,
+		'atelier_footer',
+		'atelier_footer_copyright',
+		array(
+			'default'  => atelier_default( 'atelier_footer_copyright' ),
+			'label'    => __( 'コピーライト表記', 'hair-salon-atelier' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		)
+	);
+	atelier_customize_add(
+		$wp_customize,
+		'atelier_footer',
+		'atelier_footer_privacy_url',
+		array(
+			'default'  => atelier_default( 'atelier_footer_privacy_url' ),
+			'label'    => __( 'プライバシーポリシー URL', 'hair-salon-atelier' ),
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		)
+	);
+}
+add_action( 'customize_register', 'atelier_customize_register' );
+
+/**
+ * 設定 + コントロールを 1 行で登録するヘルパー。
+ *
+ * @param WP_Customize_Manager       $wp_customize Manager。
+ * @param string                     $section      Section ID。
+ * @param string                     $setting_id   Setting ID。
+ * @param array<string, mixed>       $cfg          default / label / type / sanitize。
+ */
+function atelier_customize_add( $wp_customize, $section, $setting_id, $cfg ) {
+	$default  = isset( $cfg['default'] ) ? $cfg['default'] : '';
+	$type     = isset( $cfg['type'] ) ? (string) $cfg['type'] : 'text';
+	$label    = isset( $cfg['label'] ) ? (string) $cfg['label'] : $setting_id;
+	$sanitize = isset( $cfg['sanitize'] ) && is_callable( $cfg['sanitize'] ) ? $cfg['sanitize'] : 'sanitize_text_field';
+
+	$wp_customize->add_setting(
+		$setting_id,
+		array(
+			'default'           => $default,
+			'sanitize_callback' => $sanitize,
+		)
+	);
+	$wp_customize->add_control(
+		$setting_id,
+		array(
+			'label'   => $label,
+			'section' => $section,
+			'type'    => $type,
+		)
+	);
+}
+
+/**
+ * <em> と <br> のみ許可するサニタイズ。
+ *
+ * @param string $value 入力値。
+ * @return string
+ */
+function atelier_sanitize_inline_html( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+	return wp_kses(
+		$value,
+		array(
+			'em' => array(),
+			'br' => array(),
+		)
+	);
+}
+
+/**
+ * ヒーローのタイトル HTML（改行をそのまま <br> に）。
+ *
+ * @return string sanitize 済み HTML。
+ */
+function atelier_get_hero_title_html() {
+	$raw = (string) get_theme_mod( 'atelier_hero_title_html', atelier_default( 'atelier_hero_title_html' ) );
+	$raw = atelier_sanitize_inline_html( $raw );
+	return nl2br( $raw );
+}
+
+/**
+ * Statement タイトル HTML。
+ *
+ * @return string
+ */
+function atelier_get_statement_title_html() {
+	$raw = (string) get_theme_mod( 'atelier_statement_title_html', atelier_default( 'atelier_statement_title_html' ) );
+	$raw = atelier_sanitize_inline_html( $raw );
+	return nl2br( $raw );
+}
+
+/**
+ * Statement 本文（2連改行 → 段落、1連改行 → <br>）。
+ *
+ * @return string
+ */
+function atelier_get_statement_body_html() {
+	$raw = (string) get_theme_mod( 'atelier_statement_body', atelier_default( 'atelier_statement_body' ) );
+	$paragraphs = preg_split( '/\r?\n\r?\n+/', $raw );
+	if ( ! is_array( $paragraphs ) || empty( $paragraphs ) ) {
+		return '';
+	}
+	$out = '';
+	foreach ( $paragraphs as $p ) {
+		$p = trim( $p );
+		if ( '' === $p ) {
+			continue;
+		}
+		$out .= '<p>' . nl2br( esc_html( $p ) ) . '</p>';
+	}
+	return $out;
+}
+
+/**
+ * ヒーロー画像属性（未設定時は sample-html のローカル参照）。
+ *
+ * @return array{url: string, alt: string}
+ */
+function atelier_get_hero_image_attrs() {
+	$default_url = esc_url( get_theme_file_uri( '/images/hero-default.webp' ) );
+	$default_alt = __( 'ATELIER のヘアサロン イメージビジュアル', 'hair-salon-atelier' );
+	return atelier_get_image_attrs(
+		(int) get_theme_mod( 'atelier_hero_image', 0 ),
+		$default_url,
+		$default_alt
+	);
+}
+
+/**
+ * 住所の <br> 入り表示用。郵便番号があれば先頭に付ける。
+ *
+ * @return string sanitize 済み HTML。
+ */
+function atelier_get_shop_address_html() {
+	$zip     = trim( (string) get_theme_mod( 'atelier_shop_zip', atelier_default( 'atelier_shop_zip' ) ) );
+	$address = (string) get_theme_mod( 'atelier_shop_address', atelier_default( 'atelier_shop_address' ) );
+	$out     = '';
+	if ( '' !== $zip ) {
+		$out .= '〒' . esc_html( $zip ) . '<br />';
+	}
+	$out .= nl2br( esc_html( $address ) );
+	return $out;
+}

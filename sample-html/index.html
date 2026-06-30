@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATELIER — Hair Salon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Zen+Old+Mincho:wght@200;300;400&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Cormorant Garamond"', '"Zen Old Mincho"', "serif"],
+              body: ['"Zen Kaku Gothic New"', "sans-serif"],
+              "serif-jp": ['"Zen Old Mincho"', "serif"],
+              garamond: ['"EB Garamond"', '"Cormorant Garamond"', "serif"],
+            },
+            colors: {
+              salon: {
+                black: "#0a0a0a",
+                charcoal: "#1a1a1a",
+                "gray-dark": "#3a3a3a",
+                gray: "#6a6a6a",
+                "gray-mid": "#9a9a9a",
+                "gray-light": "#c8c8c8",
+                warm: "#f0ede8",
+                cream: "#f8f6f3",
+                white: "#fefefe",
+              },
+            },
+            letterSpacing: {
+              widest: "0.3em",
+              ultra: "0.5em",
+            },
+            transitionDuration: {
+              400: "400ms",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ====================================
+     HEADER
+===================================== -->
+    <header id="header" role="banner">
+      <a href="#hero" class="logo" aria-label="ATELIER トップへ">
+        ATELIER
+        <span>HAIR SALON</span>
+      </a>
+
+      <nav aria-label="メインナビゲーション">
+        <ul
+          style="
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+          "
+        >
+          <li><a href="news.html">NEWS</a></li>
+          <li><a href="staff.html">STAFF</a></li>
+          <li><a href="menu.html">MENU</a></li>
+          <li><a href="#gallery">GALLERY</a></li>
+        </ul>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 1.5rem">
+        <a
+          href="#"
+          class="btn-reserve"
+          onclick="openReserveModal(event)"
+          aria-label="予約する"
+          >RESERVE / ご予約</a
+        >
+        <button
+          class="hamburger"
+          aria-label="メニューを開く"
+          onclick="openMobileMenu()"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================
+     MOBILE MENU
+===================================== -->
+    <div
+      id="mobile-menu"
+      role="dialog"
+      aria-label="モバイルメニュー"
+      aria-modal="true"
+    >
+      <button
+        class="mobile-menu-close"
+        onclick="closeMobileMenu()"
+        aria-label="メニューを閉じる"
+      >
+        ✕
+      </button>
+      <nav class="mobile-menu-nav" aria-label="モバイルナビゲーション">
+        <a href="news.html" onclick="closeMobileMenu()">News</a>
+        <a href="staff.html" onclick="closeMobileMenu()">Staff</a>
+        <a href="menu.html" onclick="closeMobileMenu()">Menu</a>
+        <a href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+        <a
+          href="#"
+          class="hero-cta-primary"
+          style="
+            margin-top: 1rem;
+            font-size: 1rem;
+            letter-spacing: 0.35em;
+            border: none;
+            border-radius: 0.25rem;
+            color: var(--color-white);
+            background: var(--color-charcoal);
+          "
+          onclick="
+            openReserveModal(event);
+            closeMobileMenu();
+          "
+          >RESERVE</a
+        >
+      </nav>
+    </div>
+
+    <!-- ====================================
+     HERO
+===================================== -->
+    <section id="hero" aria-label="ヒーロービジュアル">
+      <div class="hero-bg"></div>
+      <div class="hero-grid-overlay"></div>
+
+      <div class="hero-photo-main">
+        <!-- 画像の推奨サイズ: 2000px x 2000px or 2400px x 2400px or 2560px x 1600px or 2400px x 1350px -->
+        <img
+          class="hero-photo"
+          src="images/hero_photo.png"
+          alt="サロンのイメージビジュアル"
+          width="2424"
+          height="3000"
+          decoding="async"
+          fetchpriority="high"
+          loading="eager"
+        />
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">Hair Atelier — Tokyo</p>
+        <h1 class="hero-title">
+          The Art<br />
+          of <em>Beautiful</em><br />
+          Hair
+        </h1>
+        <p class="hero-subtitle">
+          髪という素材を通じて、あなたの美しさを<br />
+          より深く引き出す。技術と芸術の交点に、<br />
+          私たちのアトリエがあります。
+        </p>
+        <div class="hero-cta-group">
+          <a href="#" class="hero-cta-primary" onclick="openReserveModal(event)"
+            >RESERVE</a
+          >
+          <a href="#gallery" class="hero-cta-secondary">
+            <span
+              style="
+                display: inline-block;
+                width: 1.5rem;
+                height: 0.5px;
+                background: currentColor;
+              "
+            ></span>
+            GALLERY を見る
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-scroll-indicator">
+        <div class="scroll-line"></div>
+        <span class="scroll-text">SCROLL</span>
+      </div>
+    </section>
+
+    <!-- ====================================
+     STATEMENT
+===================================== -->
+    <section id="statement">
+      <div class="fade-up">
+        <p class="section-eyebrow">Our Philosophy</p>
+        <h2 class="statement-text">
+          髪を切ることは、<br />
+          <em>物語を編むこと</em>
+        </h2>
+        <div class="statement-divider"></div>
+      </div>
+      <div class="fade-up" style="transition-delay: 0.15s">
+        <p class="statement-body">
+          私たちは、単に髪を整えるのではありません。<br /><br />
+          あなたの輪郭、質感、ライフスタイル、そして内側に宿るエネルギーを読み取り、それをかたちにします。<br /><br />
+          技術は道具であり、感性が指針。スタイリストとの対話を通じて、あなただけの一作が生まれます。
+        </p>
+        <a
+          href="#gallery"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            font-family: &quot;Zen Kaku Gothic New&quot;, sans-serif;
+            font-size: 0.62rem;
+            letter-spacing: 0.35em;
+            color: var(--color-charcoal);
+            text-decoration: none;
+            transition: gap 0.3s ease;
+          "
+        >
+          <span>GALLERY を見る</span>
+          <span
+            style="
+              display: inline-block;
+              width: 2rem;
+              height: 0.5px;
+              background: var(--color-gray-light);
+              transition: width 0.3s ease;
+            "
+          ></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ====================================
+     GALLERY
+===================================== -->
+    <!-- 画像の推奨サイズ（アーカイブ原稿）: 長辺 2400〜3000px -->
+    <!-- 画像の推奨サイズ（ギャラリー表示用）: 横 900〜1200px（WebP 等）、cover 前提 -->
+    <section id="gallery" aria-label="ギャラリー">
+      <div
+        style="
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+        "
+      >
+        <div class="fade-up">
+          <p class="section-eyebrow">Gallery</p>
+          <h2 class="section-title">作品 <em>— Our Works</em></h2>
+        </div>
+        <p
+          class="fade-up"
+          style="
+            font-family: &quot;Zen Kaku Gothic New&quot;, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            color: var(--color-gray);
+            transition-delay: 0.1s;
+          "
+        >
+          クリックで詳細を見る
+        </p>
+      </div>
+
+      <div class="gallery-grid" role="list">
+        <!-- Gallery item 1 -->
+        <article
+          class="gallery-item g1"
+          role="listitem"
+          onclick="
+            openModal(
+              'カット × カラー',
+              'Fade & Tone',
+              'ミディアムレングスに繊細なトーンを重ね、光の当たり方で表情が変わるスタイル。生活の中で輝きを放つ一作。',
+              '大橋 凛',
+              'ハイライトカラー + カット',
+              1,
+            )
+          "
+          tabindex="0"
+          aria-label="ギャラリー画像1を開く"
+        >
+          <div class="gallery-item-inner">
+            <img
+              class="gallery-photo"
+              src="images/gallery_item01.png"
+              alt="Fade & Tone — 作品"
+              width="2916"
+              height="2990"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 50vw, 45vw"
+            />
+            <div class="gallery-overlay">
+              <div class="gallery-overlay-content">
+                <span class="gallery-overlay-title">Fade & Tone</span>
+                <span class="gallery-overlay-sub">カット × ハイライト</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Gallery item 2 -->
+        <article
+          class="gallery-item g2"
+          role="listitem"
+          onclick="
+            openModal(
+              'パーマ',
+              'Loose Wave',
+              '繊細なウェーブが柔らかさと動きを生む。 毛先の質感を丁寧に計算した、空気をまとうようなスタイル。',
+              '森田 海',
+              'デジタルパーマ + トリートメント',
+              2,
+            )
+          "
+          tabindex="0"
+          aria-label="ギャラリー画像2を開く"
+        >
+          <div class="gallery-item-inner">
+            <img
+              class="gallery-photo"
+              src="images/gallery_item02.png"
+              alt="Loose Wave — 作品"
+              width="2008"
+              height="3008"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 50vw, 28vw"
+            />
+            <div class="gallery-overlay">
+              <div class="gallery-overlay-content">
+                <span class="gallery-overlay-title">Loose Wave</span>
+                <span class="gallery-overlay-sub">パーマ × トリートメント</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Gallery item 3 -->
+        <article
+          class="gallery-item g3"
+          role="listitem"
+          onclick="
+            openModal(
+              'カット',
+              'Clean Bob',
+              '輪郭を活かした幾何学的なライン。無駄を削ぎ落とし、構造そのものを美しく見せるボブスタイル。',
+              '中島 葉',
+              'カット + 縮毛矯正',
+              3,
+            )
+          "
+          tabindex="0"
+          aria-label="ギャラリー画像3を開く"
+        >
+          <div class="gallery-item-inner">
+            <img
+              class="gallery-photo"
+              src="images/gallery_item03.png"
+              alt="Clean Bob — 作品"
+              width="3157"
+              height="2990"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 50vw, 35vw"
+            />
+            <div class="gallery-overlay">
+              <div class="gallery-overlay-content">
+                <span class="gallery-overlay-title">Clean Bob</span>
+                <span class="gallery-overlay-sub">カット × 縮毛矯正</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Gallery item 4 -->
+        <article
+          class="gallery-item g4"
+          role="listitem"
+          onclick="
+            openModal(
+              'カラー',
+              'Ash Gradient',
+              '透明感と深みを同時に表現するグラデーションカラー。日本人の髪質を熟知した調合で、本物のニュアンスを再現。',
+              '大橋 凛',
+              'ブリーチ × アッシュカラー',
+              4,
+            )
+          "
+          tabindex="0"
+          aria-label="ギャラリー画像4を開く"
+        >
+          <div class="gallery-item-inner">
+            <img
+              class="gallery-photo"
+              src="images/gallery_item04.png"
+              alt="Ash Gradient — 作品"
+              width="2400"
+              height="3000"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 50vw, 28vw"
+            />
+            <div class="gallery-overlay">
+              <div class="gallery-overlay-content">
+                <span class="gallery-overlay-title">Ash Gradient</span>
+                <span class="gallery-overlay-sub">カラー × ブリーチ</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Gallery item 5 -->
+        <article
+          class="gallery-item g5"
+          role="listitem"
+          onclick="
+            openModal(
+              'カット × カラー',
+              'Layer & Shine',
+              'レイヤーと艶感で立体的な動きを演出。ウェット感ある仕上がりが、日常をスタイリッシュに引き上げる。',
+              '森田 海',
+              'レイヤーカット + グロスカラー',
+              5,
+            )
+          "
+          tabindex="0"
+          aria-label="ギャラリー画像5を開く"
+        >
+          <div class="gallery-item-inner">
+            <img
+              class="gallery-photo"
+              src="images/gallery_item05.png"
+              alt="Layer & Shine — 作品"
+              width="2000"
+              height="3000"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 50vw, 38vw"
+            />
+            <div class="gallery-overlay">
+              <div class="gallery-overlay-content">
+                <span class="gallery-overlay-title">Layer & Shine</span>
+                <span class="gallery-overlay-sub">カット × グロスカラー</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Gallery item 6 -->
+        <article
+          class="gallery-item g6"
+          role="listitem"
+          onclick="
+            openModal(
+              'トリートメント',
+              'Pure Texture',
+              '髪本来の美しさを引き出すトリートメントスタイル。手触り・ツヤ・まとまりの三要素が揃った、素材感重視の一作。',
+              '中島 葉',
+              'システムトリートメント + カット',
+              6,
+            )
+          "
+          tabindex="0"
+          aria-label="ギャラリー画像6を開く"
+        >
+          <div class="gallery-item-inner">
+            <img
+              class="gallery-photo"
+              src="images/gallery_item06.png"
+              alt="Pure Texture — 作品"
+              width="2240"
+              height="3360"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 50vw, 45vw"
+            />
+            <div class="gallery-overlay">
+              <div class="gallery-overlay-content">
+                <span class="gallery-overlay-title">Pure Texture</span>
+                <span class="gallery-overlay-sub">トリートメント × カット</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================
+     GALLERY MODAL
+===================================== -->
+    <!-- 画像の推奨サイズ（アーカイブ原稿）: 長辺 2400〜3000px -->
+    <!-- 画像の推奨サイズ（モーダル表示用）: 3:4 〜 4:5、幅 1200〜1600px（高さは比率に合わせる） -->
+    <div
+      id="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="ギャラリー詳細"
+      onclick="closeModalOnBg(event)"
+    >
+      <div class="modal-card">
+        <div class="modal-photo" id="modal-photo">
+          <img id="modal-photo-img" alt="" decoding="async" />
+        </div>
+        <div class="modal-body">
+          <p class="modal-category" id="modal-category">カテゴリ</p>
+          <h2 class="modal-title" id="modal-title">タイトル</h2>
+          <p class="modal-description" id="modal-desc">説明文</p>
+          <div class="modal-meta">
+            <div>
+              <p class="modal-meta-label">STYLIST</p>
+              <p class="modal-meta-value" id="modal-staff">スタッフ名</p>
+            </div>
+            <div>
+              <p class="modal-meta-label">MENU</p>
+              <p class="modal-meta-value" id="modal-menu">メニュー</p>
+            </div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="閉じる">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- ====================================
+     NEWS
+===================================== -->
+    <section id="news" aria-label="ニュース">
+      <div
+        class="fade-up"
+        style="
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+        "
+      >
+        <div>
+          <p class="section-eyebrow">News</p>
+          <h2 class="section-title">最新情報 <em>— Updates</em></h2>
+        </div>
+        <a
+          href="news.html"
+          style="
+            font-family: &quot;Zen Kaku Gothic New&quot;, sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            color: var(--color-gray);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s ease;
+          "
+        >
+          ALL NEWS
+          <span
+            style="
+              display: inline-block;
+              width: 1.5rem;
+              height: 0.5px;
+              background: var(--color-gray-light);
+            "
+          ></span>
+        </a>
+      </div>
+
+      <div class="news-grid">
+        <button
+          type="button"
+          class="news-card fade-up"
+          style="transition-delay: 0.05s"
+          data-news-id="news-yearend"
+          aria-haspopup="dialog"
+        >
+          <div class="news-thumb">
+            <img
+              class="news-thumb-img news-thumb-img--announce"
+              src="images/thumbnail_03.png"
+              alt="サロン店内の様子"
+              width="2990"
+              height="2002"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            />
+          </div>
+          <div class="news-body">
+            <span class="news-tag">お知らせ</span>
+            <h3 class="news-title">年末年始の営業時間について</h3>
+            <p class="news-date">2024.12.01</p>
+          </div>
+        </button>
+        <button
+          type="button"
+          class="news-card fade-up"
+          style="transition-delay: 0.1s"
+          data-news-id="news-ss25-trend"
+          aria-haspopup="dialog"
+        >
+          <div class="news-thumb">
+            <img
+              class="news-thumb-img news-thumb-img--trend"
+              src="images/thumbnail_02.png"
+              alt="ビューティ・スタイリングのイメージ"
+              width="3003"
+              height="2002"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            />
+          </div>
+          <div class="news-body">
+            <span class="news-tag">スタイル</span>
+            <h3 class="news-title">2025年春夏トレンドスタイル特集</h3>
+            <p class="news-date">2024.11.20</p>
+          </div>
+        </button>
+        <button
+          type="button"
+          class="news-card fade-up"
+          style="transition-delay: 0.15s"
+          data-news-id="news-staff-nakashima"
+          aria-haspopup="dialog"
+        >
+          <div class="news-thumb">
+            <img
+              class="news-thumb-img news-thumb-img--staff"
+              src="images/thumbnail_01.png"
+              alt="ヘアケアサービスの様子"
+              width="3000"
+              height="2002"
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            />
+          </div>
+          <div class="news-body">
+            <span class="news-tag">スタッフ</span>
+            <h3 class="news-title">新スタッフ 中島葉が加入しました</h3>
+            <p class="news-date">2024.11.01</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================
+     NEWS DETAIL MODAL
+===================================== -->
+    <div
+      id="news-detail-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="news-detail-modal-title"
+      onclick="closeNewsDetailModalOnBg(event)"
+    >
+      <div
+        class="news-detail-modal-card"
+        role="document"
+        onclick="event.stopPropagation()"
+      >
+        <button
+          type="button"
+          class="news-detail-modal-close"
+          onclick="closeNewsDetailModal()"
+          aria-label="ニュース詳細を閉じる"
+        >
+          ✕
+        </button>
+        <div class="news-detail-modal-photo">
+          <img id="news-detail-modal-img" alt="" decoding="async" />
+        </div>
+        <div class="news-detail-modal-body">
+          <p class="modal-category" id="news-detail-modal-tag"></p>
+          <p class="news-detail-modal-date" id="news-detail-modal-date"></p>
+          <h2 class="modal-title" id="news-detail-modal-title"></h2>
+          <div
+            class="news-detail-modal-article"
+            id="news-detail-modal-article"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================
+     RESERVE CTA
+===================================== -->
+    <section id="reserve-cta" aria-label="ご予約">
+      <div class="fade-up">
+        <p class="section-eyebrow" style="justify-content: center">Reserve</p>
+        <h2 class="section-title" style="margin-bottom: 1rem">
+          ご予約 <em>— Booking</em>
+        </h2>
+        <p
+          style="
+            font-family: &quot;Zen Old Mincho&quot;, serif;
+            font-weight: 200;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            color: var(--color-gray);
+            line-height: 2.2;
+            max-width: 28rem;
+            margin: 0 auto 0.5rem;
+          "
+        >
+          はじめての方も、初回カウンセリングから丁寧にご対応いたします。<br />
+          お気軽にご予約ください。
+        </p>
+        <span class="reserve-number">03-0000-0000</span>
+        <span class="reserve-label">TEL</span>
+        <p class="reserve-hours">受付時間：10:00 — 19:00（不定休）</p>
+        <a href="#" class="btn-large" onclick="openReserveModal(event)"
+          >WEB予約はこちら</a
+        >
+      </div>
+    </section>
+
+    <!-- ====================================
+     RESERVE MODAL
+===================================== -->
+    <div
+      id="reserve-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="ご予約"
+      onclick="closeReserveModalOnBg(event)"
+    >
+      <div class="reserve-modal-card">
+        <button
+          class="modal-close"
+          onclick="closeReserveModal()"
+          aria-label="閉じる"
+          style="
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.06);
+          "
+        >
+          ✕
+        </button>
+        <h2 class="reserve-modal-title">RESERVE</h2>
+        <p class="reserve-modal-subtitle">
+          ご予約は以下の方法からお選びください。<br />
+          はじめての方も安心してご利用いただけます。
+        </p>
+        <a href="#" class="reserve-option">
+          <span class="reserve-option-icon">✦</span>
+          <span>
+            <span
+              style="
+                display: block;
+                font-size: 0.7rem;
+                font-weight: 300;
+                color: var(--color-charcoal);
+                letter-spacing: 0.1em;
+              "
+              >HOT PEPPER Beauty</span
+            >
+            <span
+              style="
+                display: block;
+                font-size: 0.65rem;
+                color: var(--color-gray-mid);
+                letter-spacing: 0.05em;
+                margin-top: 0.15rem;
+              "
+              >24時間オンライン予約</span
+            >
+          </span>
+        </a>
+        <a href="#" class="reserve-option">
+          <span class="reserve-option-icon">◆</span>
+          <span>
+            <span
+              style="
+                display: block;
+                font-size: 0.7rem;
+                font-weight: 300;
+                color: var(--color-charcoal);
+                letter-spacing: 0.1em;
+              "
+              >LINE公式アカウント</span
+            >
+            <span
+              style="
+                display: block;
+                font-size: 0.65rem;
+                color: var(--color-gray-mid);
+                letter-spacing: 0.05em;
+                margin-top: 0.15rem;
+              "
+              >メッセージで簡単予約</span
+            >
+          </span>
+        </a>
+        <div class="reserve-divider">OR</div>
+        <a href="tel:030000000" class="tel-link">03-0000-0000</a>
+        <p
+          style="
+            text-align: center;
+            font-family: &quot;Zen Kaku Gothic New&quot;, sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 0.2em;
+            color: var(--color-gray-mid);
+            margin-top: 0.5rem;
+          "
+        >
+          受付 10:00 — 19:00（不定休）
+        </p>
+      </div>
+    </div>
+
+    <!-- ====================================
+     FOOTER
+===================================== -->
+    <footer aria-label="フッター">
+      <div class="footer-grid">
+        <!-- Map + Info -->
+        <div>
+          <div class="footer-map-embed" aria-label="店舗周辺の地図">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.769987525354!2d139.6990608747147!3d35.65803823124944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b563b00109f%3A0x337328def1e2ab26!2z5riL6LC36aeF!5e0!3m2!1sja!2sjp!4v1778818476921!5m2!1sja!2sjp"
+              title="店舗周辺の地図（Google マップ）"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="footer-info-label">ADDRESS</p>
+          <p class="footer-info-value">
+            〒000-0000<br />東京都〇〇区〇〇 0-0-0<br />〇〇ビル 2F
+          </p>
+          <p class="footer-info-label">TEL</p>
+          <p class="footer-info-value">03-0000-0000</p>
+          <p class="footer-info-label">HOURS</p>
+          <p class="footer-info-value">10:00 — 19:00<br />不定休</p>
+        </div>
+
+        <!-- Logo + Nav -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem">
+          <div>
+            <p class="footer-logo">ATELIER</p>
+            <p class="footer-tagline">Hair Salon — Tokyo</p>
+            <p class="footer-tagline" style="line-height: 2">
+              技術と感性が交わる場所で、<br />
+              あなたの美しさを育てます。
+            </p>
+            <div class="footer-sns">
+              <a href="#">
+                <div class="sns-icon">Ig</div>
+                <span>Instagram</span>
+              </a>
+              <a href="#">
+                <div class="sns-icon">X</div>
+                <span>Twitter</span>
+              </a>
+              <a href="#">
+                <div class="sns-icon">Yt</div>
+                <span>YouTube</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <p class="footer-nav-title">NAVIGATION</p>
+            <nav class="footer-nav" aria-label="フッターナビゲーション">
+              <a href="#hero">Home</a>
+              <a href="news.html">News</a>
+              <a href="staff.html">Staff</a>
+              <a href="menu.html">Menu</a>
+              <a href="#gallery">Gallery</a>
+              <a href="#reserve-cta">Reserve</a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Owner info -->
+        <div>
+          <p class="footer-info-label">OWNER</p>
+          <p class="footer-info-value">店主 山田 太郎</p>
+          <p class="footer-info-label">ACCESS</p>
+          <p class="footer-info-value">
+            〇〇線「〇〇駅」から<br />
+            徒歩5分
+          </p>
+          <p class="footer-info-label">CONTACT</p>
+          <p class="footer-info-value">
+            <a
+              href="#"
+              style="
+                color: rgba(255, 255, 255, 0.4);
+                text-decoration: none;
+                transition: color 0.2s ease;
+              "
+              >salon@atelier.jp</a
+            >
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © 2024 ATELIER Hair Salon. All rights reserved.
+        </p>
+        <div class="footer-policy">
+          <a href="#">プライバシーポリシー</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ====================================
+     SCRIPTS
+===================================== -->
+    <script>
+      // Header scroll behavior
+      const header = document.getElementById("header");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 60) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      });
+
+      // Intersection Observer for fade animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      );
+
+      document
+        .querySelectorAll(".fade-up, .fade-in")
+        .forEach((el) => observer.observe(el));
+
+      // Gallery Modal
+      const galleryItems = [
+        null,
+        {
+          src: "images/gallery_item01.png",
+          modalObjectPosition: "center 42%",
+        },
+        {
+          src: "images/gallery_item02.png",
+          modalObjectPosition: "center 36%",
+        },
+        {
+          src: "images/gallery_item03.png",
+          modalObjectPosition: "center 44%",
+        },
+        {
+          src: "images/gallery_item04.png",
+          modalObjectPosition: "center 38%",
+        },
+        {
+          src: "images/gallery_item05.png",
+          modalObjectPosition: "center 35%",
+        },
+        {
+          src: "images/gallery_item06.png",
+          modalObjectPosition: "center 32%",
+        },
+      ];
+
+      function openModal(category, title, desc, staff, menu, idx) {
+        document.getElementById("modal-category").textContent = category;
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-desc").textContent = desc;
+        document.getElementById("modal-staff").textContent = staff;
+        document.getElementById("modal-menu").textContent = menu;
+
+        const modalImg = document.getElementById("modal-photo-img");
+        const data = galleryItems[idx];
+        if (data && data.src) {
+          modalImg.src = data.src;
+          modalImg.alt = `「${title}」の作品イメージ`;
+          modalImg.style.objectPosition =
+            data.modalObjectPosition || "center 40%";
+        }
+
+        const overlay = document.getElementById("modal-overlay");
+        overlay.classList.add("visible");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => overlay.classList.add("active"));
+        });
+      }
+
+      function closeModal() {
+        const overlay = document.getElementById("modal-overlay");
+        overlay.classList.remove("active");
+        setTimeout(() => {
+          overlay.classList.remove("visible");
+          document.body.style.overflow = "";
+          const modalImg = document.getElementById("modal-photo-img");
+          modalImg.removeAttribute("src");
+          modalImg.alt = "";
+          modalImg.style.objectPosition = "";
+        }, 300);
+      }
+
+      function closeModalOnBg(e) {
+        if (e.target === document.getElementById("modal-overlay")) closeModal();
+      }
+
+      // News detail modal
+      const NEWS_DETAIL_BY_ID = {
+        "news-yearend": {
+          tag: "お知らせ",
+          title: "年末年始の営業時間について",
+          date: "2024.12.01",
+          imageSrc: "images/thumbnail_03.png",
+          imageAlt: "サロン店内の様子",
+          imageObjectPosition: "center 46%",
+          paragraphs: [
+            "日頃より ATELIER をご愛顧いただき、誠にありがとうございます。年末年始の営業時間を下記のとおり変更いたします。ご予約やお問い合わせの際はご注意ください。",
+            "12月30日（月）10:00 — 18:00（最終受付 17:00）／12月31日（火）〜1月3日（金）は休業／1月4日（土）より通常営業（10:00 — 19:00）を予定しております。",
+            "混雑が予想されますため、早めのご予約をおすすめいたします。ご不明点はスタッフまでお気軽にお問い合わせください。",
+          ],
+        },
+        "news-ss25-trend": {
+          tag: "スタイル",
+          title: "2025年春夏トレンドスタイル特集",
+          date: "2024.11.20",
+          imageSrc: "images/thumbnail_02.png",
+          imageAlt: "ビューティ・スタイリングのイメージ",
+          imageObjectPosition: "center 40%",
+          paragraphs: [
+            "2025年春夏は、軽やかな動きと艶のバランスが鍵になるシーズンです。重く見えすぎないレイヤーと、光を拾う表面の質感設計を組み合わせ、日常のメンテナンスにも馴染むスタイルをご提案しています。",
+            "カラーはニュートラル寄りのトーンをベースに、顔周りだけに微差のハイライトを乗せる「静かな主役」型が人気です。カットはラインをきっちり決めすぎず、輪郭に沿うように抜ける動きを意識しました。",
+            "ご自宅でのセット方法や、おすすめのホームケアもカウンセリングでお伝えします。ぜひお気に入りの一枚を一緒に作りましょう。",
+          ],
+        },
+        "news-staff-nakashima": {
+          tag: "スタッフ",
+          title: "新スタッフ 中島葉が加入しました",
+          date: "2024.11.01",
+          imageSrc: "images/thumbnail_01.png",
+          imageAlt: "ヘアケアサービスの様子",
+          imageObjectPosition: "center 44%",
+          paragraphs: [
+            "このたび、スタイリストの中島 葉（なかじま よう）が ATELIER に加わりました。得意分野は、骨格と癖を見極めたショート〜ミディアムの設計、およびダメージレスなブリーチ設計です。",
+            "「似合う」を一言で終わらせず、生活リズムや仕上がりの理想まで丁寧にすり合わせるスタイルが信条です。初めての方も安心してご相談ください。",
+            "指名・ご予約はフロントまたは WEB から承ります。皆さまにお会いできることを楽しみにしております。",
+          ],
+        },
+      };
+
+      let newsDetailLastFocus = null;
+
+      function openNewsDetailModal(id) {
+        const data = NEWS_DETAIL_BY_ID[id];
+        if (!data) return;
+
+        newsDetailLastFocus = document.activeElement;
+
+        document.getElementById("news-detail-modal-tag").textContent = data.tag;
+        document.getElementById("news-detail-modal-date").textContent =
+          data.date;
+        document.getElementById("news-detail-modal-title").textContent =
+          data.title;
+
+        const articleEl = document.getElementById("news-detail-modal-article");
+        articleEl.innerHTML = data.paragraphs
+          .map((t) => `<p>${t}</p>`)
+          .join("");
+
+        const img = document.getElementById("news-detail-modal-img");
+        img.src = data.imageSrc;
+        img.alt = data.imageAlt;
+        img.style.objectPosition = data.imageObjectPosition || "center center";
+
+        const overlay = document.getElementById("news-detail-modal-overlay");
+        overlay.classList.add("visible");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => overlay.classList.add("active"));
+        });
+
+        setTimeout(() => {
+          const closeBtn = overlay.querySelector(".news-detail-modal-close");
+          if (closeBtn) closeBtn.focus();
+        }, 60);
+      }
+
+      function closeNewsDetailModal() {
+        const overlay = document.getElementById("news-detail-modal-overlay");
+        if (!overlay || !overlay.classList.contains("visible")) return;
+
+        overlay.classList.remove("active");
+        setTimeout(() => {
+          overlay.classList.remove("visible");
+          document.body.style.overflow = "";
+          const img = document.getElementById("news-detail-modal-img");
+          img.removeAttribute("src");
+          img.alt = "";
+          img.style.objectPosition = "";
+          document.getElementById("news-detail-modal-article").innerHTML = "";
+
+          if (
+            newsDetailLastFocus &&
+            typeof newsDetailLastFocus.focus === "function"
+          ) {
+            newsDetailLastFocus.focus();
+          }
+          newsDetailLastFocus = null;
+        }, 300);
+      }
+
+      function closeNewsDetailModalOnBg(e) {
+        if (e.target === document.getElementById("news-detail-modal-overlay")) {
+          closeNewsDetailModal();
+        }
+      }
+
+      document.querySelectorAll(".news-card[data-news-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openNewsDetailModal(btn.getAttribute("data-news-id"));
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeNewsDetailModal();
+          closeModal();
+          closeReserveModal();
+          closeMobileMenu();
+        }
+      });
+
+      // Menu tabs
+      function switchTab(btn, panelId) {
+        document.querySelectorAll(".menu-tab").forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        document
+          .querySelectorAll(".menu-panel")
+          .forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById("panel-" + panelId).classList.add("active");
+      }
+
+      // Accordion
+      function toggleAccordion(header) {
+        const item = header.parentElement;
+        item.classList.toggle("open");
+      }
+
+      // Mobile menu
+      function openMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.add("visible");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => menu.classList.add("active"));
+        });
+      }
+
+      function closeMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.remove("active");
+        setTimeout(() => {
+          menu.classList.remove("visible");
+          document.body.style.overflow = "";
+        }, 300);
+      }
+
+      // Reserve modal
+      function openReserveModal(e) {
+        e.preventDefault();
+        const overlay = document.getElementById("reserve-modal-overlay");
+        overlay.classList.add("visible");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => overlay.classList.add("active"));
+        });
+      }
+
+      function closeReserveModal() {
+        const overlay = document.getElementById("reserve-modal-overlay");
+        overlay.classList.remove("active");
+        setTimeout(() => {
+          overlay.classList.remove("visible");
+          document.body.style.overflow = "";
+        }, 300);
+      }
+
+      function closeReserveModalOnBg(e) {
+        if (e.target === document.getElementById("reserve-modal-overlay"))
+          closeReserveModal();
+      }
+
+      // Gallery item keyboard support
+      document.querySelectorAll(".gallery-item").forEach((item) => {
+        item.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            item.click();
+          }
+        });
+      });
+
+      // Smooth hover for "view all" link arrow
+      document.querySelectorAll('a[href="#"]').forEach((a) => {
+        const span = a.querySelector("span:last-child");
+        if (span && span.style.width === "1.5rem") {
+          a.addEventListener("mouseenter", () => (span.style.width = "2.5rem"));
+          a.addEventListener("mouseleave", () => (span.style.width = "1.5rem"));
+        }
+      });
+    </script>
+  </body>
+</html>

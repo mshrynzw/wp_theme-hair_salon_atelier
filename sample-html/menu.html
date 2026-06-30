@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu — ATELIER Hair Salon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Zen+Old+Mincho:wght@200;300;400&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Cormorant Garamond"', '"Zen Old Mincho"', "serif"],
+              body: ['"Zen Kaku Gothic New"', "sans-serif"],
+              "serif-jp": ['"Zen Old Mincho"', "serif"],
+              garamond: ['"EB Garamond"', '"Cormorant Garamond"', "serif"],
+            },
+            colors: {
+              salon: {
+                black: "#0a0a0a",
+                charcoal: "#1a1a1a",
+                "gray-dark": "#3a3a3a",
+                gray: "#6a6a6a",
+                "gray-mid": "#9a9a9a",
+                "gray-light": "#c8c8c8",
+                warm: "#f0ede8",
+                cream: "#f8f6f3",
+                white: "#fefefe",
+              },
+            },
+            letterSpacing: {
+              widest: "0.3em",
+              ultra: "0.5em",
+            },
+            transitionDuration: {
+              400: "400ms",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header id="header" role="banner">
+      <a href="index.html" class="logo" aria-label="ATELIER トップへ">
+        ATELIER
+        <span>HAIR SALON</span>
+      </a>
+
+      <nav aria-label="メインナビゲーション">
+        <ul
+          style="
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+          "
+        >
+          <li><a href="news.html">NEWS</a></li>
+          <li><a href="staff.html">STAFF</a></li>
+          <li><a href="menu.html" aria-current="page">MENU</a></li>
+          <li><a href="index.html#gallery">GALLERY</a></li>
+        </ul>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 1.5rem">
+        <a
+          href="#"
+          class="btn-reserve"
+          onclick="openReserveModal(event)"
+          aria-label="予約する"
+          >RESERVE / ご予約</a
+        >
+        <button
+          class="hamburger"
+          aria-label="メニューを開く"
+          onclick="openMobileMenu()"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div
+      id="mobile-menu"
+      role="dialog"
+      aria-label="モバイルメニュー"
+      aria-modal="true"
+    >
+      <button
+        class="mobile-menu-close"
+        onclick="closeMobileMenu()"
+        aria-label="メニューを閉じる"
+      >
+        ✕
+      </button>
+      <nav class="mobile-menu-nav" aria-label="モバイルナビゲーション">
+        <a href="news.html" onclick="closeMobileMenu()">News</a>
+        <a href="staff.html" onclick="closeMobileMenu()">Staff</a>
+        <a href="menu.html" onclick="closeMobileMenu()">Menu</a>
+        <a href="index.html#gallery" onclick="closeMobileMenu()">Gallery</a>
+        <a
+          href="#"
+          class="hero-cta-primary"
+          style="
+            margin-top: 1rem;
+            font-size: 1rem;
+            letter-spacing: 0.35em;
+            border: none;
+            border-radius: 0.25rem;
+            color: var(--color-white);
+            background: var(--color-charcoal);
+          "
+          onclick="
+            openReserveModal(event);
+            closeMobileMenu();
+          "
+          >RESERVE</a
+        >
+      </nav>
+    </div>
+
+    <main>
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Menu</span>
+      </nav>
+
+      <section id="menu" class="menu-page" aria-label="メニュー・料金">
+        <div class="menu-header">
+          <div class="fade-up menu-page-top">
+            <div>
+              <p
+                class="section-eyebrow"
+                style="color: rgba(255, 255, 255, 0.3)"
+              >
+                <!-- <span
+                  style="
+                    display: inline-block;
+                    width: 2rem;
+                    height: 0.5px;
+                    background: rgba(255, 255, 255, 0.15);
+                    margin-right: 1rem;
+                  "
+                ></span> -->
+                Menu & Price
+              </p>
+              <h1 class="section-title" style="color: rgba(255, 255, 255, 0.9)">
+                メニュー
+                <em style="color: rgba(255, 255, 255, 0.35)">— Pricing</em>
+              </h1>
+              <p class="menu-page-intro">
+                料金は税込表示です。施術内容やお悩みに合わせて、カウンセリングのうえご提案いたします。
+              </p>
+            </div>
+            <a
+              href="index.html"
+              style="
+                font-family: &quot;Zen Kaku Gothic New&quot;, sans-serif;
+                font-size: 0.6rem;
+                letter-spacing: 0.3em;
+                color: rgba(255, 255, 255, 0.35);
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                transition: color 0.2s ease;
+              "
+            >
+              <span
+                style="
+                  display: inline-block;
+                  width: 1.5rem;
+                  height: 0.5px;
+                  background: rgba(255, 255, 255, 0.2);
+                "
+              ></span>
+              TOP へ戻る
+            </a>
+          </div>
+        </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="メニューカテゴリ">
+          <button
+            class="menu-tab active"
+            role="tab"
+            aria-selected="true"
+            type="button"
+            onclick="switchTab(this, 'cut')"
+          >
+            カット
+          </button>
+          <button
+            class="menu-tab"
+            role="tab"
+            aria-selected="false"
+            type="button"
+            onclick="switchTab(this, 'color')"
+          >
+            カラー
+          </button>
+          <button
+            class="menu-tab"
+            role="tab"
+            aria-selected="false"
+            type="button"
+            onclick="switchTab(this, 'perm')"
+          >
+            パーマ
+          </button>
+          <button
+            class="menu-tab"
+            role="tab"
+            aria-selected="false"
+            type="button"
+            onclick="switchTab(this, 'treatment')"
+          >
+            トリートメント
+          </button>
+          <button
+            class="menu-tab"
+            role="tab"
+            aria-selected="false"
+            type="button"
+            onclick="switchTab(this, 'course')"
+          >
+            コース
+          </button>
+          <button
+            class="menu-tab"
+            role="tab"
+            aria-selected="false"
+            type="button"
+            onclick="switchTab(this, 'other')"
+          >
+            その他
+          </button>
+        </div>
+
+        <div class="menu-panel active" id="panel-cut" role="tabpanel">
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div>
+                <span class="accordion-title">カット</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥6,600<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                シャンプー・ブロー込み。お客様の骨格・髪質・ライフスタイルに合わせたカットをご提案します。所要時間：約60〜90分。
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">メンズカット</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥5,500<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                シャンプー・スタイリング込み。刈り上げ・フェードにも対応。所要時間：約45〜75分。
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">前髪カット</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥1,650<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                お客様のスタイルに合わせて丁寧にカット。所要時間：約15〜20分。予約不要でも対応可能（混雑状況による）。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="panel-color" role="tabpanel">
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">フルカラー</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥8,800<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                全体染め。ファッションカラー・白髪染め対応。薬剤はダメージを最小化するものを使用。所要時間：約90〜120分。
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div>
+                <span class="accordion-title">ハイライト / バレイヤージュ</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥13,200<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                立体感と透明感を同時に表現。繊細なテクニックで自然な陰影を加えます。所要時間：約120〜180分。
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">ブリーチ（1回）</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥11,000<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                ダメージ軽減ブリーチ剤を使用。髪の状態に応じてケアプロを同時施術することも可能。所要時間：約60〜90分。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="panel-perm" role="tabpanel">
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">デジタルパーマ</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥14,300<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                持続力と再現性の高いデジタルパーマ。乾いた状態でも動きが出るのが特徴。所要時間：約150〜180分。
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">コールドパーマ</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥11,000<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                ナチュラルな柔らかいウェーブを表現。濡れた状態でウェーブが引き立つ仕上がり。所要時間：約120分。
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">縮毛矯正</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥19,800<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                くせ・うねりを根本から解消。自然な仕上がりと持続力を両立。所要時間：約180〜240分。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="panel-treatment" role="tabpanel">
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div>
+                <span class="accordion-title">システムトリートメント</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥4,400<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                3〜4ステップの集中補修トリートメント。内部補修から表面保護まで徹底的にケア。所要時間：施術時間内（+約20分）。
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">酸熱トリートメント</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥8,800<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                グリオキシル酸を使用した次世代型トリートメント。ツヤ・まとまり・ハリを同時にアップ。所要時間：約90〜120分。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="panel-course" role="tabpanel">
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div>
+                <span class="accordion-title">カット + カラー コース</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥14,300<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                カットとフルカラーをセットでお得に。シャンプー・ブロー込み。所要時間：約120分。
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div>
+                <span class="accordion-title"
+                  >カット + パーマ + トリートメント コース</span
+                >
+              </div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥22,000<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                トータルケアが一度に完結するフルコース。スタイリスト指名可能。所要時間：約180〜210分。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="panel-other" role="tabpanel">
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">眉カット</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥2,200<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                顔の印象を左右する眉を丁寧に整えます。カットと同時施術がおすすめ。所要時間：約15分。
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <div><span class="accordion-title">ヘッドスパ</span></div>
+              <div style="display: flex; align-items: center; gap: 1.5rem">
+                <span class="accordion-price">¥4,400<sub>〜</sub></span>
+                <span class="accordion-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                地肌の血行を促進し、頭皮環境を整えるプレミアムスパ。所要時間：約30〜45分。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p
+          class="fade-up"
+          style="
+            margin-top: 2rem;
+            font-family: &quot;Zen Old Mincho&quot;, serif;
+            font-weight: 200;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.25);
+            line-height: 2;
+          "
+        >
+          ※ 表示価格はすべて税込です。<br />
+          ※
+          髪の長さ・量によって価格が異なる場合があります。カウンセリング時にお見積もりいたします。
+        </p>
+      </section>
+
+      <section id="reserve-cta" aria-label="ご予約">
+        <div class="fade-up">
+          <p class="section-eyebrow" style="justify-content: center">Reserve</p>
+          <h2 class="section-title" style="margin-bottom: 1rem">
+            ご予約 <em>— Booking</em>
+          </h2>
+          <p
+            style="
+              font-family: &quot;Zen Old Mincho&quot;, serif;
+              font-weight: 200;
+              font-size: 0.8rem;
+              letter-spacing: 0.08em;
+              color: var(--color-gray);
+              line-height: 2.2;
+              max-width: 28rem;
+              margin: 0 auto 0.5rem;
+            "
+          >
+            はじめての方も、初回カウンセリングから丁寧にご対応いたします。<br />
+            お気軽にご予約ください。
+          </p>
+          <span class="reserve-number">03-0000-0000</span>
+          <span class="reserve-label">TEL</span>
+          <p class="reserve-hours">受付時間：10:00 — 19:00（不定休）</p>
+          <a href="#" class="btn-large" onclick="openReserveModal(event)"
+            >WEB予約はこちら</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="reserve-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="ご予約"
+      onclick="closeReserveModalOnBg(event)"
+    >
+      <div class="reserve-modal-card">
+        <button
+          class="modal-close"
+          onclick="closeReserveModal()"
+          aria-label="閉じる"
+          style="
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.06);
+          "
+        >
+          ✕
+        </button>
+        <h2 class="reserve-modal-title">RESERVE</h2>
+        <p class="reserve-modal-subtitle">
+          ご予約は以下の方法からお選びください。<br />
+          はじめての方も安心してご利用いただけます。
+        </p>
+        <a href="#" class="reserve-option">
+          <span class="reserve-option-icon">✦</span>
+          <span>
+            <span
+              style="
+                display: block;
+                font-size: 0.7rem;
+                font-weight: 300;
+                color: var(--color-charcoal);
+                letter-spacing: 0.1em;
+              "
+              >HOT PEPPER Beauty</span
+            >
+            <span
+              style="
+                display: block;
+                font-size: 0.65rem;
+                color: var(--color-gray-mid);
+                letter-spacing: 0.05em;
+                margin-top: 0.15rem;
+              "
+              >24時間オンライン予約</span
+            >
+          </span>
+        </a>
+        <a href="#" class="reserve-option">
+          <span class="reserve-option-icon">◆</span>
+          <span>
+            <span
+              style="
+                display: block;
+                font-size: 0.7rem;
+                font-weight: 300;
+                color: var(--color-charcoal);
+                letter-spacing: 0.1em;
+              "
+              >LINE公式アカウント</span
+            >
+            <span
+              style="
+                display: block;
+                font-size: 0.65rem;
+                color: var(--color-gray-mid);
+                letter-spacing: 0.05em;
+                margin-top: 0.15rem;
+              "
+              >メッセージで簡単予約</span
+            >
+          </span>
+        </a>
+        <div class="reserve-divider">OR</div>
+        <a href="tel:030000000" class="tel-link">03-0000-0000</a>
+        <p
+          style="
+            text-align: center;
+            font-family: &quot;Zen Kaku Gothic New&quot;, sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 0.2em;
+            color: var(--color-gray-mid);
+            margin-top: 0.5rem;
+          "
+        >
+          受付 10:00 — 19:00（不定休）
+        </p>
+      </div>
+    </div>
+
+    <footer aria-label="フッター">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-map-embed" aria-label="店舗周辺の地図">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.769987525354!2d139.6990608747147!3d35.65803823124944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b563b00109f%3A0x337328def1e2ab26!2z5riL6LC36aeF!5e0!3m2!1sja!2sjp!4v1778818476921!5m2!1sja!2sjp"
+              title="店舗周辺の地図（Google マップ）"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="footer-info-label">ADDRESS</p>
+          <p class="footer-info-value">
+            〒000-0000<br />東京都〇〇区〇〇 0-0-0<br />〇〇ビル 2F
+          </p>
+          <p class="footer-info-label">TEL</p>
+          <p class="footer-info-value">03-0000-0000</p>
+          <p class="footer-info-label">HOURS</p>
+          <p class="footer-info-value">10:00 — 19:00<br />不定休</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem">
+          <div>
+            <p class="footer-logo">ATELIER</p>
+            <p class="footer-tagline">Hair Salon — Tokyo</p>
+            <p class="footer-tagline" style="line-height: 2">
+              技術と感性が交わる場所で、<br />
+              あなたの美しさを育てます。
+            </p>
+            <div class="footer-sns">
+              <a href="#">
+                <div class="sns-icon">Ig</div>
+                <span>Instagram</span>
+              </a>
+              <a href="#">
+                <div class="sns-icon">X</div>
+                <span>Twitter</span>
+              </a>
+              <a href="#">
+                <div class="sns-icon">Yt</div>
+                <span>YouTube</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <p class="footer-nav-title">NAVIGATION</p>
+            <nav class="footer-nav" aria-label="フッターナビゲーション">
+              <a href="index.html">Home</a>
+              <a href="news.html">News</a>
+              <a href="staff.html">Staff</a>
+              <a href="menu.html">Menu</a>
+              <a href="index.html#gallery">Gallery</a>
+              <a href="index.html#reserve-cta">Reserve</a>
+            </nav>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-info-label">OWNER</p>
+          <p class="footer-info-value">店主 山田 太郎</p>
+          <p class="footer-info-label">ACCESS</p>
+          <p class="footer-info-value">
+            〇〇線「〇〇駅」から<br />
+            徒歩5分
+          </p>
+          <p class="footer-info-label">CONTACT</p>
+          <p class="footer-info-value">
+            <a
+              href="#"
+              style="
+                color: rgba(255, 255, 255, 0.4);
+                text-decoration: none;
+                transition: color 0.2s ease;
+              "
+              >salon@atelier.jp</a
+            >
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © 2024 ATELIER Hair Salon. All rights reserved.
+        </p>
+        <div class="footer-policy">
+          <a href="#">プライバシーポリシー</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("header");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 60) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      );
+
+      document
+        .querySelectorAll(".fade-up, .fade-in")
+        .forEach((el) => observer.observe(el));
+
+      function switchTab(btn, panelId) {
+        document.querySelectorAll(".menu-tab").forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        document
+          .querySelectorAll(".menu-panel")
+          .forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById("panel-" + panelId).classList.add("active");
+      }
+
+      function toggleAccordion(header) {
+        const item = header.parentElement;
+        item.classList.toggle("open");
+      }
+
+      function openMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.add("visible");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => menu.classList.add("active"));
+        });
+      }
+
+      function closeMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.remove("active");
+        setTimeout(() => {
+          menu.classList.remove("visible");
+          document.body.style.overflow = "";
+        }, 300);
+      }
+
+      function openReserveModal(e) {
+        e.preventDefault();
+        const overlay = document.getElementById("reserve-modal-overlay");
+        overlay.classList.add("visible");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => overlay.classList.add("active"));
+        });
+      }
+
+      function closeReserveModal() {
+        const overlay = document.getElementById("reserve-modal-overlay");
+        overlay.classList.remove("active");
+        setTimeout(() => {
+          overlay.classList.remove("visible");
+          document.body.style.overflow = "";
+        }, 300);
+      }
+
+      function closeReserveModalOnBg(e) {
+        if (e.target === document.getElementById("reserve-modal-overlay"))
+          closeReserveModal();
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeReserveModal();
+          closeMobileMenu();
+        }
+      });
+    </script>
+  </body>
+</html>

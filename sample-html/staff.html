@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff — ATELIER Hair Salon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Zen+Old+Mincho:wght@200;300;400&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Cormorant Garamond"', '"Zen Old Mincho"', "serif"],
+              body: ['"Zen Kaku Gothic New"', "sans-serif"],
+              "serif-jp": ['"Zen Old Mincho"', "serif"],
+              garamond: ['"EB Garamond"', '"Cormorant Garamond"', "serif"],
+            },
+            colors: {
+              salon: {
+                black: "#0a0a0a",
+                charcoal: "#1a1a1a",
+                "gray-dark": "#3a3a3a",
+                gray: "#6a6a6a",
+                "gray-mid": "#9a9a9a",
+                "gray-light": "#c8c8c8",
+                warm: "#f0ede8",
+                cream: "#f8f6f3",
+                white: "#fefefe",
+              },
+            },
+            letterSpacing: {
+              widest: "0.3em",
+              ultra: "0.5em",
+            },
+            transitionDuration: {
+              400: "400ms",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header id="header" role="banner">
+      <a href="index.html" class="logo" aria-label="ATELIER トップへ">
+        ATELIER
+        <span>HAIR SALON</span>
+      </a>
+
+      <nav aria-label="メインナビゲーション">
+        <ul
+          style="
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+          "
+        >
+          <li><a href="news.html">NEWS</a></li>
+          <li><a href="staff.html" aria-current="page">STAFF</a></li>
+          <li><a href="menu.html">MENU</a></li>
+          <li><a href="index.html#gallery">GALLERY</a></li>
+        </ul>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 1.5rem">
+        <a
+          href="#"
+          class="btn-reserve"
+          onclick="openReserveModal(event)"
+          aria-label="予約する"
+          >RESERVE / ご予約</a
+        >
+        <button
+          class="hamburger"
+          aria-label="メニューを開く"
+          onclick="openMobileMenu()"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div
+      id="mobile-menu"
+      role="dialog"
+      aria-label="モバイルメニュー"
+      aria-modal="true"
+    >
+      <button
+        class="mobile-menu-close"
+        onclick="closeMobileMenu()"
+        aria-label="メニューを閉じる"
+      >
+        ✕
+      </button>
+      <nav class="mobile-menu-nav" aria-label="モバイルナビゲーション">
+        <a href="news.html" onclick="closeMobileMenu()">News</a>
+        <a href="staff.html" onclick="closeMobileMenu()">Staff</a>
+        <a href="menu.html" onclick="closeMobileMenu()">Menu</a>
+        <a href="index.html#gallery" onclick="closeMobileMenu()">Gallery</a>
+        <a
+          href="#"
+          class="hero-cta-primary"
+          style="
+            margin-top: 1rem;
+            font-size: 1rem;
+            letter-spacing: 0.35em;
+            border: none;
+            border-radius: 0.25rem;
+            color: var(--color-white);
+            background: var(--color-charcoal);
+          "
+          onclick="
+            openReserveModal(event);
+            closeMobileMenu();
+          "
+          >RESERVE</a
+        >
+      </nav>
+    </div>
+
+    <main>
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Staff</span>
+      </nav>
+
+      <section id="staff" class="staff-sub" aria-label="スタッフ紹介">
+        <div
+          class="fade-up"
+          style="
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+          "
+        >
+          <div>
+            <p class="section-eyebrow">Staff</p>
+            <h1 class="section-title">スタッフ <em>— Our Team</em></h1>
+            <p class="news-archive-intro">
+              ATELIERを支えるディレクターとスタイリストをご紹介します。お悩みやご希望を丁寧に伺い、一人ひとりに似合うデザインをご提案いたします。
+            </p>
+          </div>
+          <a
+            href="index.html#gallery"
+            style="
+              font-family: &quot;Zen Kaku Gothic New&quot;, sans-serif;
+              font-size: 0.6rem;
+              letter-spacing: 0.3em;
+              color: var(--color-gray);
+              text-decoration: none;
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              transition: color 0.2s ease;
+            "
+          >
+            作品ギャラリーへ
+            <span
+              style="
+                display: inline-block;
+                width: 1.5rem;
+                height: 0.5px;
+                background: var(--color-gray-light);
+              "
+            ></span>
+          </a>
+        </div>
+
+        <div class="staff-grid" role="list">
+          <article
+            class="staff-card fade-up"
+            role="listitem"
+            style="transition-delay: 0.05s"
+          >
+            <div class="staff-photo">
+              <img
+                src="images/staff_01.jpg"
+                alt="大橋 凛（DIRECTOR / STYLIST）"
+                width="1200"
+                height="1600"
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 1024px) calc(100vw - 3rem), calc((100vw - 6rem) / 3)"
+              />
+            </div>
+            <p class="staff-role">DIRECTOR / STYLIST</p>
+            <p class="staff-name-en">RIN OHHASHI</p>
+            <p class="staff-name-ja">大橋 凛</p>
+            <p class="staff-comment">
+              骨格と質感から設計するカラーとカットが得意です。透明感のあるトーンと長く楽しめるフォルムを大切にしています。
+            </p>
+            <div class="staff-skills">
+              <span class="skill-tag">ハイライト</span>
+              <span class="skill-tag">カット</span>
+              <span class="skill-tag">ブリーチカラー</span>
+            </div>
+            <div class="staff-sns">
+              <a href="#" class="sns-link">Instagram</a>
+            </div>
+          </article>
+
+          <article
+            class="staff-card fade-up"
+            role="listitem"
+            style="transition-delay: 0.1s"
+          >
+            <div class="staff-photo staff-photo--full">
+              <img
+                src="images/staff_02.jpg"
+                alt="森田 海（TOP STYLIST）"
+                width="1200"
+                height="1600"
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 1024px) calc(100vw - 3rem), calc((100vw - 6rem) / 3)"
+              />
+            </div>
+            <p class="staff-role">TOP STYLIST</p>
+            <p class="staff-name-en">KAI MORITA</p>
+            <p class="staff-name-ja">森田 海</p>
+            <p class="staff-comment">
+              パーマと質感メイクを軸に、動きのあるスタイルをご提案します。日常のメンテナンスしやすさも重視した仕上げが特徴です。
+            </p>
+            <div class="staff-skills">
+              <span class="skill-tag">デジタルパーマ</span>
+              <span class="skill-tag">トリートメント</span>
+              <span class="skill-tag">メンズ</span>
+            </div>
+            <div class="staff-sns">
+              <a href="#" class="sns-link">Instagram</a>
+            </div>
+          </article>
+
+          <article
+            class="staff-card fade-up"
+            role="listitem"
+            style="transition-delay: 0.15s"
+          >
+            <div class="staff-photo">
+              <img
+                src="images/staff_03.jpg"
+                alt="中島 葉（STYLIST）"
+                width="1200"
+                height="1600"
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 1024px) calc(100vw - 3rem), calc((100vw - 6rem) / 3)"
+              />
+            </div>
+            <p class="staff-role">STYLIST</p>
+            <p class="staff-name-en">YOU NAKAJIMA</p>
+            <p class="staff-name-ja">中島 葉</p>
+            <p class="staff-comment">
+              ボブやミディアムのライン構築と、縮毛矯正を組み合わせたまとまりのあるスタイルが得意です。素直な素材感を引き出します。
+            </p>
+            <div class="staff-skills">
+              <span class="skill-tag">縮毛矯正</span>
+              <span class="skill-tag">ボブ</span>
+              <span class="skill-tag">ショート</span>
+            </div>
+            <div class="staff-sns">
+              <a href="#" class="sns-link">Instagram</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="reserve-cta" aria-label="ご予約">
+        <div class="fade-up">
+          <p class="section-eyebrow" style="justify-content: center">Reserve</p>
+          <h2 class="section-title" style="margin-bottom: 1rem">
+            ご予約 <em>— Booking</em>
+          </h2>
+          <p
+            style="
+              font-family: &quot;Zen Old Mincho&quot;, serif;
+              font-weight: 200;
+              font-size: 0.8rem;
+              letter-spacing: 0.08em;
+              color: var(--color-gray);
+              line-height: 2.2;
+              max-width: 28rem;
+              margin: 0 auto 0.5rem;
+            "
+          >
+            はじめての方も、初回カウンセリングから丁寧にご対応いたします。<br />
+            お気軽にご予約ください。
+          </p>
+          <span class="reserve-number">03-0000-0000</span>
+          <span class="reserve-label">TEL</span>
+          <p class="reserve-hours">受付時間：10:00 — 19:00（不定休）</p>
+          <a href="#" class="btn-large" onclick="openReserveModal(event)"
+            >WEB予約はこちら</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="reserve-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="ご予約"
+      onclick="closeReserveModalOnBg(event)"
+    >
+      <div class="reserve-modal-card">
+        <button
+          class="modal-close"
+          onclick="closeReserveModal()"
+          aria-label="閉じる"
+          style="
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.06);
+          "
+        >
+          ✕
+        </button>
+        <h2 class="reserve-modal-title">RESERVE</h2>
+        <p class="reserve-modal-subtitle">
+          ご予約は以下の方法からお選びください。<br />
+          はじめての方も安心してご利用いただけます。
+        </p>
+        <a href="#" class="reserve-option">
+          <span class="reserve-option-icon">✦</span>
+          <span>
+            <span
+              style="
+                display: block;
+                font-size: 0.7rem;
+                font-weight: 300;
+                color: var(--color-charcoal);
+                letter-spacing: 0.1em;
+              "
+              >HOT PEPPER Beauty</span
+            >
+            <span
+              style="
+                display: block;
+                font-size: 0.65rem;
+                color: var(--color-gray-mid);
+                letter-spacing: 0.05em;
+                margin-top: 0.15rem;
+              "
+              >24時間オンライン予約</span
+            >
+          </span>
+        </a>
+        <a href="#" class="reserve-option">
+          <span class="reserve-option-icon">◆</span>
+          <span>
+            <span
+              style="
+                display: block;
+                font-size: 0.7rem;
+                font-weight: 300;
+                color: var(--color-charcoal);
+                letter-spacing: 0.1em;
+              "
+              >LINE公式アカウント</span
+            >
+            <span
+              style="
+                display: block;
+                font-size: 0.65rem;
+                color: var(--color-gray-mid);
+                letter-spacing: 0.05em;
+                margin-top: 0.15rem;
+              "
+              >メッセージで簡単予約</span
+            >
+          </span>
+        </a>
+        <div class="reserve-divider">OR</div>
+        <a href="tel:030000000" class="tel-link">03-0000-0000</a>
+        <p
+          style="
+            text-align: center;
+            font-family: &quot;Zen Kaku Gothic New&quot;, sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 0.2em;
+            color: var(--color-gray-mid);
+            margin-top: 0.5rem;
+          "
+        >
+          受付 10:00 — 19:00（不定休）
+        </p>
+      </div>
+    </div>
+
+    <footer aria-label="フッター">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-map-embed" aria-label="店舗周辺の地図">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.769987525354!2d139.6990608747147!3d35.65803823124944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b563b00109f%3A0x337328def1e2ab26!2z5riL6LC36aeF!5e0!3m2!1sja!2sjp!4v1778818476921!5m2!1sja!2sjp"
+              title="店舗周辺の地図（Google マップ）"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="footer-info-label">ADDRESS</p>
+          <p class="footer-info-value">
+            〒000-0000<br />東京都〇〇区〇〇 0-0-0<br />〇〇ビル 2F
+          </p>
+          <p class="footer-info-label">TEL</p>
+          <p class="footer-info-value">03-0000-0000</p>
+          <p class="footer-info-label">HOURS</p>
+          <p class="footer-info-value">10:00 — 19:00<br />不定休</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem">
+          <div>
+            <p class="footer-logo">ATELIER</p>
+            <p class="footer-tagline">Hair Salon — Tokyo</p>
+            <p class="footer-tagline" style="line-height: 2">
+              技術と感性が交わる場所で、<br />
+              あなたの美しさを育てます。
+            </p>
+            <div class="footer-sns">
+              <a href="#">
+                <div class="sns-icon">Ig</div>
+                <span>Instagram</span>
+              </a>
+              <a href="#">
+                <div class="sns-icon">X</div>
+                <span>Twitter</span>
+              </a>
+              <a href="#">
+                <div class="sns-icon">Yt</div>
+                <span>YouTube</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <p class="footer-nav-title">NAVIGATION</p>
+            <nav class="footer-nav" aria-label="フッターナビゲーション">
+              <a href="index.html">Home</a>
+              <a href="news.html">News</a>
+              <a href="staff.html">Staff</a>
+              <a href="menu.html">Menu</a>
+              <a href="index.html#gallery">Gallery</a>
+              <a href="index.html#reserve-cta">Reserve</a>
+            </nav>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-info-label">OWNER</p>
+          <p class="footer-info-value">店主 山田 太郎</p>
+          <p class="footer-info-label">ACCESS</p>
+          <p class="footer-info-value">
+            〇〇線「〇〇駅」から<br />
+            徒歩5分
+          </p>
+          <p class="footer-info-label">CONTACT</p>
+          <p class="footer-info-value">
+            <a
+              href="#"
+              style="
+                color: rgba(255, 255, 255, 0.4);
+                text-decoration: none;
+                transition: color 0.2s ease;
+              "
+              >salon@atelier.jp</a
+            >
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © 2024 ATELIER Hair Salon. All rights reserved.
+        </p>
+        <div class="footer-policy">
+          <a href="#">プライバシーポリシー</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("header");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 60) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      );
+
+      document
+        .querySelectorAll(".fade-up, .fade-in")
+        .forEach((el) => observer.observe(el));
+
+      function openMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.add("visible");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => menu.classList.add("active"));
+        });
+      }
+
+      function closeMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.remove("active");
+        setTimeout(() => {
+          menu.classList.remove("visible");
+          document.body.style.overflow = "";
+        }, 300);
+      }
+
+      function openReserveModal(e) {
+        e.preventDefault();
+        const overlay = document.getElementById("reserve-modal-overlay");
+        overlay.classList.add("visible");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => overlay.classList.add("active"));
+        });
+      }
+
+      function closeReserveModal() {
+        const overlay = document.getElementById("reserve-modal-overlay");
+        overlay.classList.remove("active");
+        setTimeout(() => {
+          overlay.classList.remove("visible");
+          document.body.style.overflow = "";
+        }, 300);
+      }
+
+      function closeReserveModalOnBg(e) {
+        if (e.target === document.getElementById("reserve-modal-overlay"))
+          closeReserveModal();
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeReserveModal();
+          closeMobileMenu();
+        }
+      });
+    </script>
+  </body>
+</html>

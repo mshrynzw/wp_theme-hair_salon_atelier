@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="News thumbnail placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2d2b28" />
+      <stop offset="1" stop-color="#1a1816" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)" />
+  <g fill="#fefefe" opacity="0.16" font-family="'Cormorant Garamond', serif" font-weight="300" text-anchor="middle">
+    <text x="800" y="520" font-size="44" letter-spacing="22">A T E L I E R</text>
+    <text x="800" y="580" font-size="20" letter-spacing="14">N E W S</text>
+  </g>
+</svg>

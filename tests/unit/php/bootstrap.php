@@ -1,0 +1,128 @@
+<?php
+/**
+ * PHPUnit bootstrap for WordPress-free unit tests.
+ *
+ * @package hair-salon-atelier
+ */
+
+declare(strict_types=1);
+
+require_once dirname(__DIR__, 3) . '/vendor/autoload.php';
+
+defined('ABSPATH') || define('ABSPATH', dirname(__DIR__, 3) . '/');
+
+if (! class_exists('WP_User')) {
+	class WP_User {
+		public int $ID;
+		public string $display_name;
+
+		/**
+		 * @param int    $id           User ID.
+		 * @param string $display_name Display name.
+		 */
+		public function __construct(int $id = 0, string $display_name = '') {
+			$this->ID           = $id;
+			$this->display_name = $display_name;
+		}
+	}
+}
+
+$GLOBALS['atelier_test_user_meta'] = array();
+
+function atelier_test_set_user_meta(int $user_id, string $key, mixed $value): void {
+	$GLOBALS['atelier_test_user_meta'][$user_id][$key] = $value;
+}
+
+function atelier_test_reset_user_meta(): void {
+	$GLOBALS['atelier_test_user_meta'] = array();
+}
+
+if (! function_exists('get_user_meta')) {
+	function get_user_meta($user_id, $key = '', $single = false) {
+		$meta = $GLOBALS['atelier_test_user_meta'][(int) $user_id] ?? array();
+		if ('' === $key) {
+			return $meta;
+		}
+		$value = $meta[(string) $key] ?? '';
+		return $single ? $value : array($value);
+	}
+}
+
+if (! function_exists('esc_html')) {
+	function esc_html($text): string {
+		return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+	}
+}
+
+if (! function_exists('esc_url')) {
+	function esc_url($url): string {
+		return (string) $url;
+	}
+}
+
+if (! function_exists('absint')) {
+	function absint($maybeint): int {
+		return abs((int) $maybeint);
+	}
+}
+
+if (! function_exists('__')) {
+	function __($text, $domain = 'default'): string {
+		return (string) $text;
+	}
+}
+
+if (! function_exists('add_action')) {
+	function add_action($hook_name, $callback, $priority = 10, $accepted_args = 1): bool {
+		return true;
+	}
+}
+
+if (! function_exists('add_filter')) {
+	function add_filter($hook_name, $callback, $priority = 10, $accepted_args = 1): bool {
+		return true;
+	}
+}
+
+if (! function_exists('get_theme_file_uri')) {
+	function get_theme_file_uri($file = ''): string {
+		return 'https://example.test/theme' . (string) $file;
+	}
+}
+
+if (! function_exists('wp_attachment_is_image')) {
+	function wp_attachment_is_image($attachment_id): bool {
+		return (int) $attachment_id > 0;
+	}
+}
+
+if (! function_exists('wp_get_attachment_image_url')) {
+	function wp_get_attachment_image_url($attachment_id, $size = 'thumbnail') {
+		if ((int) $attachment_id <= 0) {
+			return false;
+		}
+		return 'https://example.test/uploads/' . (int) $attachment_id . '-' . (string) $size . '.jpg';
+	}
+}
+
+if (! function_exists('get_post_meta')) {
+	function get_post_meta($post_id, $key = '', $single = false) {
+		return '';
+	}
+}
+
+if (! function_exists('wp_kses')) {
+	function wp_kses($value, $allowed_html): string {
+		$allowed_tags = '';
+		foreach (array_keys((array) $allowed_html) as $tag) {
+			$allowed_tags .= '<' . $tag . '>';
+		}
+		$clean = strip_tags((string) $value, $allowed_tags);
+		$clean = preg_replace('/<(em|br)\b[^>]*>/i', '<$1>', $clean);
+		return $clean ?? '';
+	}
+}
+
+require_once dirname(__DIR__, 3) . '/inc/helpers.php';
+require_once dirname(__DIR__, 3) . '/inc/customizer.php';
+require_once dirname(__DIR__, 3) . '/inc/staff.php';

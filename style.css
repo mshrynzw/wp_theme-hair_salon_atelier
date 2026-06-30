@@ -1,0 +1,17 @@
+/*
+Theme Name: Hair Salon Atelier
+Theme URI:
+Author:
+Author URI:
+Description: ヘアサロン ATELIER 用 WordPress テーマ。Vite + TypeScript + Tailwind CSS v4 ビルド（詳細は package.json と README.md を参照）。
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 6.9
+Requires PHP: 8.2
+License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: hair-salon-atelier
+Tags: blog, custom-menu, custom-logo, custom-colors, featured-images, threaded-comments, translation-ready
+*/
+
+/* スタイル・JS は dist/（pnpm run build で生成）を functions.php から読み込みます。 */

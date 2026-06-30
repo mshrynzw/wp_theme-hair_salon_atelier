@@ -1,0 +1,71 @@
+---
+description: sample-html はデザイン参照専用（編集禁止）。WordPress 化のマッピング指針もここに集約。
+globs: sample-html/**
+alwaysApply: false
+---
+
+# sample-html の扱い
+
+`sample-html/` は **元デザインの参照用ソース** で、テーマの出力には含めない。
+直接編集してはいけない（差分が出てもコミット対象外）。
+
+WordPress 化するときは、ここの HTML 構造・クラス・テキストを
+`template-parts/` と `front-page.php` / `home.php` / `archive-*.php` 等に
+分解して移植する。
+
+## 元ファイル → WordPress テンプレートのマッピング
+
+| sample-html | 移植先 | 補足 |
+|---|---|---|
+| `sample-html/index.html` <header> | `header.php` + `template-parts/header-nav.php` | ナビは `atelier_get_header_nav_items()` を作って配列ベースに |
+| `sample-html/index.html` HERO 部 | `template-parts/hero.php`（front-page.php から読込） | 画像・コピーはカスタマイザー `atelier_hero_*` から |
+| `sample-html/index.html` STATEMENT | `template-parts/statement.php` | カスタマイザー `atelier_about_*` |
+| `sample-html/index.html` GALLERY | `front-page.php` 内で `WP_Query( 'post_type' => 'gallery_item' )` | モーダルは TS 側（`src/gallery-modal.ts`）に分離 |
+| `sample-html/index.html` GALLERY MODAL | DOM はテンプレ末尾 or `footer.php` 直前に 1 個だけ置き、TS で内容を差し替える | |
+| `sample-html/index.html` RESERVE MODAL | 同上（`src/reserve-modal.ts`） | 予約 URL は `atelier_reserve_url` |
+| `sample-html/index.html` <footer> | `footer.php` | 店舗情報は `atelier_shop_*` |
+| `sample-html/news.html` | `home.php`（投稿一覧）+ `template-parts/card-news.php` | 詳細は `single.php` |
+| `sample-html/menu.html` | `archive-menu_item.php` + `template-parts/card-menu.php` | 詳細は `single-menu_item.php` |
+| `sample-html/staff.html` | `page-staff.php` または `archive-staff.php`（実装方針次第） + `template-parts/card-staff.php` | データソースは **WP ユーザー**（`get_users()`） |
+
+## 移植時のチェックリスト
+
+- [ ] 文言（店名・住所・電話・スタイリスト名など）を **すべてカスタマイザー or 投稿データ** に置き換えた
+- [ ] `onclick="..."` を `data-*` 属性 + TS のイベント委譲に変換した
+- [ ] インラインの `<script>tailwind.config = {...}</script>` を `src/styles/theme.css` の `@theme` に転記した
+- [ ] `<link rel="stylesheet" href="style.css">` は使わず、`wp_enqueue_style` 経由で `dist/css/app.css` を読み込んでいる
+- [ ] 画像 `src="images/xxx.png"` を `<?php echo esc_url( get_theme_file_uri( '/images/xxx.png' ) ); ?>` または
+      `wp_get_attachment_image_url( $id, 'full' )` に置き換えた
+- [ ] `style="..."` のインライン CSS を `src/styles/theme.css` の `@layer components` に集約した
+- [ ] 出力する変数を **すべてエスケープ**（`esc_html` / `esc_attr` / `esc_url` / `wp_kses_post`）した
+- [ ] `style.css`（テーマヘッダー）と `sample-html/style.css`（旧スタイル）を混同していない
+
+## デザイントークン抜粋（sample-html/index.html `tailwind.config` より）
+
+これらは `src/styles/theme.css` の `@theme` に転記すること。
+
+- 色（`salon.*`）:
+  - black: `#0a0a0a`
+  - charcoal: `#1a1a1a`
+  - gray-dark: `#3a3a3a`
+  - gray: `#6a6a6a`
+  - gray-mid: `#9a9a9a`
+  - gray-light: `#c8c8c8`
+  - warm: `#f0ede8`
+  - cream: `#f8f6f3`
+  - white: `#fefefe`
+- フォント:
+  - display: `Cormorant Garamond`, `Zen Old Mincho`, serif
+  - body: `Zen Kaku Gothic New`, sans-serif
+  - serif-jp: `Zen Old Mincho`, serif
+  - garamond: `EB Garamond`, `Cormorant Garamond`, serif
+- letter-spacing:
+  - widest: `0.3em`
+  - ultra: `0.5em`
+
+## 禁止事項
+
+- ❌ `sample-html/` 配下のファイルを **編集** すること
+- ❌ `sample-html/` を本番テーマの出力経路（`get_template_part`、`include` など）に含めること
+- ❌ `sample-html/` の画像をテーマで参照すること（必要なら `images/` か WP メディアにコピー）
+- ❌ `sample-html/` の `<script src="https://cdn.tailwindcss.com">` を本番テーマで使うこと

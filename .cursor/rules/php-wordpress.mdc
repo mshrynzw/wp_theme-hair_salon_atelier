@@ -1,0 +1,196 @@
+---
+description: PHP / WordPress テンプレートの規約（テキストドメイン hair-salon-atelier、関数プレフィックス atelier_）
+globs: **/*.php
+alwaysApply: false
+---
+
+# PHP / WordPress 規約
+
+## 命名
+
+- 関数: `atelier_` プレフィックス必須（例: `atelier_get_hero_image_attrs`）
+- テキストドメイン: `'hair-salon-atelier'`（`style.css` の `Text Domain` と一致）
+- カスタマイザー設定 ID / メタキー: `atelier_` プレフィックス（例: `atelier_shop_phone`）
+- カスタム投稿タイプ: `menu_item` / `gallery_item`（短く、複数形にしない）
+- タクソノミー: `menu_category`
+
+## ファイルヘッダ
+
+機能ファイル（`inc/*.php`、`template-parts/*.php`）の冒頭には必ず:
+
+```php
+<?php
+/**
+ * 1行で機能名（例: カスタム投稿タイプ menu_item）
+ *
+ * @package hair-salon-atelier
+ */
+
+defined( 'ABSPATH' ) || exit;
+```
+
+## エスケープ（必須）
+
+出力する **すべての値** をエスケープする。
+
+| 出力先 | 関数 |
+|---|---|
+| テキストノード | `esc_html()` / `esc_html_e()` |
+| HTML 属性値 | `esc_attr()` / `esc_attr_e()` |
+| URL（href / src） | `esc_url()` |
+| 翻訳 + HTML 許可 | `wp_kses_post()` |
+| 改行を `<br>` に | `nl2br( esc_html( $v ) )` |
+
+```php
+<?php // ❌ BAD ?>
+<a href="<?php echo $url; ?>"><?php echo $label; ?></a>
+
+<?php // ✅ GOOD ?>
+<a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a>
+```
+
+## 翻訳
+
+```php
+__( 'メニュー', 'hair-salon-atelier' )
+esc_html__( 'メニュー', 'hair-salon-atelier' )
+esc_html_e( 'メニュー', 'hair-salon-atelier' )
+
+/* translators: %s: スタイリスト名 */
+sprintf( __( '担当: %s', 'hair-salon-atelier' ), $name );
+```
+
+## アセット読み込み
+
+`<script>` / `<link>` の直書きは禁止。`wp_enqueue_*` を使い、`filemtime()` でキャッシュバスティング。
+
+```php
+// ✅ GOOD（inc/enqueue.php）
+add_action( 'wp_enqueue_scripts', 'atelier_enqueue_assets' );
+function atelier_enqueue_assets() {
+    $css_path = get_theme_file_path( '/dist/css/app.css' );
+    if ( file_exists( $css_path ) ) {
+        wp_enqueue_style(
+            'atelier-app',
+            get_theme_file_uri() . '/dist/css/app.css',
+            array(),
+            (string) filemtime( $css_path )
+        );
+    }
+    $js_path = get_theme_file_path( '/dist/js/theme.js' );
+    if ( file_exists( $js_path ) ) {
+        wp_enqueue_script(
+            'atelier-main',
+            get_theme_file_uri() . '/dist/js/theme.js',
+            array(),
+            (string) filemtime( $js_path ),
+            true
+        );
+    }
+}
+```
+
+## カスタマイザー
+
+サイト情報（店名以外）・店舗情報・ヒーロー文言などは必ずカスタマイザーで管理。
+
+- `add_setting` には **必ず** `sanitize_callback` を指定
+- テンプレート側は `get_theme_mod( 'atelier_xxx', 'デフォルト' )` で取得（第2引数のデフォルト必須）
+- 画像は `WP_Customize_Media_Control` + `'sanitize_callback' => 'absint'`、表示時は
+  `wp_get_attachment_image_url( absint( $id ), 'full' )`
+- ヘルパーは `inc/customizer.php` か `inc/helpers.php` に集約
+
+```php
+$wp_customize->add_setting(
+    'atelier_shop_phone',
+    array(
+        'default'           => '03-0000-0000',
+        'sanitize_callback' => 'sanitize_text_field',
+    )
+);
+$wp_customize->add_control(
+    'atelier_shop_phone',
+    array(
+        'label'   => __( '電話番号', 'hair-salon-atelier' ),
+        'section' => 'atelier_shop',
+        'type'    => 'text',
+    )
+);
+```
+
+## カスタム投稿タイプ / タクソノミー
+
+- 登録は `init` フックの早い段階（`priority` 0）
+- `show_in_rest => true`（ブロックエディタ対応）
+- `rewrite['slug']` を URL 用に明示
+- 投稿メタは `register_post_meta` + `sanitize_callback` + `auth_callback`
+
+```php
+register_post_meta(
+    'menu_item',
+    'atelier_menu_item_price',
+    array(
+        'type'              => 'string',
+        'single'            => true,
+        'show_in_rest'      => true,
+        'default'           => '',
+        'sanitize_callback' => 'sanitize_text_field',
+        'auth_callback'     => static function () {
+            return current_user_can( 'edit_posts' );
+        },
+    )
+);
+```
+
+## STAFF はユーザーで実装（CPT を作らない）
+
+スタッフ用 CPT を作ってはいけない。WP ユーザーを使う。
+
+- 追加項目は `show_user_profile` / `edit_user_profile` で入力欄を表示
+- 保存は `personal_options_update` / `edit_user_profile_update` で `update_user_meta`
+- 一覧取得は `get_users( array( 'meta_key' => 'atelier_staff_is_public', 'meta_value' => '1' ) )`
+- 表示順は `atelier_staff_order`（数値）でソート
+
+```php
+add_action( 'show_user_profile', 'atelier_render_staff_fields' );
+add_action( 'edit_user_profile', 'atelier_render_staff_fields' );
+add_action( 'personal_options_update', 'atelier_save_staff_fields' );
+add_action( 'edit_user_profile_update', 'atelier_save_staff_fields' );
+```
+
+## ループ・テンプレート
+
+- 再利用パーツは `get_template_part( 'template-parts/card-staff' )` で分割
+- パーツへの値渡しは第3引数の `$args`（WP 5.5+）
+
+```php
+get_template_part(
+    'template-parts/card-staff',
+    null,
+    array( 'user' => $user )
+);
+```
+
+- パーツ側は:
+
+```php
+$user = isset( $args['user'] ) && $args['user'] instanceof WP_User ? $args['user'] : null;
+if ( ! $user ) {
+    return;
+}
+```
+
+## セキュリティ
+
+- フォーム / メタボックス保存は `wp_nonce_field()` + `wp_verify_nonce()`
+- 権限確認: `current_user_can( 'edit_post', $post_id )` など
+- `$_POST` の値は `wp_unslash()` → サニタイズ関数 の順
+- ファイルパスは `get_theme_file_path()` / URL は `get_theme_file_uri()`
+
+## やってはいけない
+
+- ❌ `query_posts()`（`WP_Query` か `pre_get_posts` を使う）
+- ❌ `the_content()` の生出力をそのまま `echo`（出力は WP が自前でフィルタするが、自前変数は必ずエスケープ）
+- ❌ `function customizer_register()` のような非プレフィックス関数
+- ❌ `<?php echo "<script>...</script>"; ?>` のような直書き
+- ❌ `eval` / `extract` / `create_function`

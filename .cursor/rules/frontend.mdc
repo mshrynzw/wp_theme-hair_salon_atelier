@@ -1,0 +1,157 @@
+---
+description: Vite 6 / TypeScript 5 / Tailwind v4 のフロント規約（src/ 配下）
+globs: src/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# フロント規約（Vite + TS + Tailwind v4）
+
+## ビルド構成（固定）
+
+- エントリ: `src/main.ts`
+- 出力: `dist/js/theme.js`（JS） / `dist/css/app.css`（CSS まとめて 1 つ）
+- 設定: `vite.config.ts`（`cssCodeSplit: false`、`assetFileNames` で CSS を `css/app.css` に集約）
+- 出力ファイル名は **絶対に変えない**。`functions.php` がこのパスで `wp_enqueue_*` する。
+
+## エントリ設計
+
+機能を `src/<feature>.ts` に切り、`src/main.ts` から `import` してまとめる。
+
+```ts
+// src/main.ts
+import './styles/theme.css';
+import { initHeader } from './header';
+import { initGalleryModal } from './gallery-modal';
+import { initReserveModal } from './reserve-modal';
+import { initFadeUp } from './fade-up';
+
+const ready = (cb: () => void) => {
+  if (document.readyState !== 'loading') cb();
+  else document.addEventListener('DOMContentLoaded', cb);
+};
+
+ready(() => {
+  initHeader();
+  initGalleryModal();
+  initReserveModal();
+  initFadeUp();
+});
+```
+
+## TypeScript
+
+- `strict: true`（`tsconfig.json`）
+- DOM 取得は **必ず null チェック**
+
+```ts
+// ❌ BAD
+document.querySelector('.gallery-item')!.addEventListener('click', open);
+
+// ✅ GOOD
+const item = document.querySelector<HTMLElement>('.gallery-item');
+if (!item) return;
+item.addEventListener('click', open);
+```
+
+- イベント引数は具体的に型付け
+
+```ts
+button.addEventListener('click', (event: MouseEvent) => {
+  event.preventDefault();
+});
+```
+
+- `any` 禁止、`unknown` → narrowing
+- ESM のみ。`require` 禁止
+
+## DOM 操作
+
+- jQuery は使わない（依存追加禁止）
+- グローバル関数 `window.openModal(...)` のようなレガシー API は使わない。
+  `sample-html` の `onclick="openModal(...)"` は WordPress 化のときに
+  `data-*` 属性 + `addEventListener` のイベント委譲に置き換える
+
+```ts
+// ✅ イベント委譲パターン
+document.addEventListener('click', (event) => {
+  const target = (event.target as Element | null)?.closest<HTMLElement>('[data-gallery-item]');
+  if (!target) return;
+  const id = target.dataset.galleryId;
+  if (!id) return;
+  openGalleryModal(id);
+});
+```
+
+## Tailwind v4（CSS-first）
+
+- 設定は `src/styles/theme.css` に **CSS で書く**。`tailwind.config.js` は作らない。
+- `sample-html/index.html` の `tailwind.config` と `sample-html/style.css` の `:root` 変数を
+  `@theme` に転記してデザイントークンを共有する。
+
+```css
+/* src/styles/theme.css */
+@import 'tailwindcss';
+
+@theme {
+  /* Colors（sample-html の salon.* と一致） */
+  --color-salon-black: #0a0a0a;
+  --color-salon-charcoal: #1a1a1a;
+  --color-salon-gray-dark: #3a3a3a;
+  --color-salon-gray: #6a6a6a;
+  --color-salon-gray-mid: #9a9a9a;
+  --color-salon-gray-light: #c8c8c8;
+  --color-salon-warm: #f0ede8;
+  --color-salon-cream: #f8f6f3;
+  --color-salon-white: #fefefe;
+
+  /* Fonts */
+  --font-display: 'Cormorant Garamond', 'Zen Old Mincho', serif;
+  --font-body: 'Zen Kaku Gothic New', sans-serif;
+  --font-serif-jp: 'Zen Old Mincho', serif;
+  --font-garamond: 'EB Garamond', 'Cormorant Garamond', serif;
+
+  /* Letter spacing */
+  --tracking-widest: 0.3em;
+  --tracking-ultra: 0.5em;
+
+  /* Header height（sample-html の --site-header-height と一致） */
+  --spacing-site-header: 5.75rem;
+}
+```
+
+- ユーティリティだけで足りないコンポーネントクラス（`.gallery-item`、`.hero-title` など）は
+  `@layer components` に書く。`sample-html/style.css` から段階的に移植。
+
+```css
+@layer components {
+  .hero-title {
+    @apply font-display text-salon-black;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    letter-spacing: 0.05em;
+    line-height: 1.05;
+  }
+}
+```
+
+## Google Fonts
+
+- `<script src="https://cdn.tailwindcss.com">` は **本番では使わない**（sample-html だけ）
+- フォントは `wp_enqueue_style` 経由で `https://fonts.googleapis.com/...` を読み込む
+  （TS からではなく PHP の `inc/enqueue.php` で）
+
+## アクセシビリティ
+
+- `aria-label` / `aria-modal` / `role` は `sample-html` の指定を踏襲
+- モーダルを開くときに `document.body.style.overflow = 'hidden'`、閉じるときに戻す
+- `Escape` キーでモーダルを閉じる
+- フォーカストラップを掛ける（少なくとも開いたとき閉じるボタンに `focus()`）
+
+## パフォーマンス
+
+- 画像は `loading="lazy"` / `decoding="async"`（hero のみ `loading="eager"` + `fetchpriority="high"`）
+- `IntersectionObserver` で `.fade-up` クラスに `is-visible` を付ける（jQuery 非依存）
+- 不要な npm 依存を入れない（GSAP、Three などはサロンサイトでは不要）
+
+## ファイル末尾
+
+- 末尾改行あり、末尾空白なし、LF 改行、UTF-8（BOM なし）、インデント = スペース2
