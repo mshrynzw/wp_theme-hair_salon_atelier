@@ -34,7 +34,15 @@ $line      = (string) get_theme_mod( 'atelier_sns_line_url', atelier_default( 'a
 
 		<?php if ( '' !== $hotpepper ) : ?>
 			<a href="<?php echo esc_url( $hotpepper ); ?>" class="reserve-option" rel="noopener" target="_blank">
-				<span class="reserve-option-icon">✦</span>
+				<span class="reserve-option-icon">
+					<img
+						src="<?php echo esc_url( get_theme_file_uri( '/images/HOT_PEPPER_Beauty.webp' ) ); ?>"
+						alt=""
+						width="32"
+						height="32"
+						decoding="async"
+					/>
+				</span>
 				<span>
 					<span class="reserve-option-title">HOT PEPPER Beauty</span>
 					<span class="reserve-option-sub"><?php esc_html_e( '24時間オンライン予約', 'hair-salon-atelier' ); ?></span>
@@ -44,7 +52,15 @@ $line      = (string) get_theme_mod( 'atelier_sns_line_url', atelier_default( 'a
 
 		<?php if ( '' !== $line ) : ?>
 			<a href="<?php echo esc_url( $line ); ?>" class="reserve-option" rel="noopener" target="_blank">
-				<span class="reserve-option-icon">◆</span>
+				<span class="reserve-option-icon">
+					<img
+						src="<?php echo esc_url( get_theme_file_uri( '/images/LINE_Brand_icon.webp' ) ); ?>"
+						alt=""
+						width="32"
+						height="32"
+						decoding="async"
+					/>
+				</span>
 				<span>
 					<span class="reserve-option-title">LINE<?php esc_html_e( '公式アカウント', 'hair-salon-atelier' ); ?></span>
 					<span class="reserve-option-sub"><?php esc_html_e( 'メッセージで簡単予約', 'hair-salon-atelier' ); ?></span>
