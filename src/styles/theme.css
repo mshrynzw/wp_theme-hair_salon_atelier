@@ -2005,18 +2005,16 @@ body {
 }
 
 .sns-icon {
-  width: 2rem;
-  height: 2rem;
-  border: 0.5px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.75rem;
-  transition: border-color 0.2s ease;
-}
-
-.footer-sns a:hover .sns-icon {
-  border-color: rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background-color: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
 }
 
 .footer-bottom {

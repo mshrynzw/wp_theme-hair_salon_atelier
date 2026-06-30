@@ -18,9 +18,18 @@ $owner     = (string) get_theme_mod( 'atelier_shop_owner', atelier_default( 'ate
 $access    = (string) get_theme_mod( 'atelier_shop_access', atelier_default( 'atelier_shop_access' ) );
 
 $sns_links = array(
-	'Instagram' => array( 'icon' => 'Ig', 'url' => (string) get_theme_mod( 'atelier_sns_instagram_url', atelier_default( 'atelier_sns_instagram_url' ) ) ),
-	'Twitter'   => array( 'icon' => 'X',  'url' => (string) get_theme_mod( 'atelier_sns_twitter_url', atelier_default( 'atelier_sns_twitter_url' ) ) ),
-	'YouTube'   => array( 'icon' => 'Yt', 'url' => (string) get_theme_mod( 'atelier_sns_youtube_url', atelier_default( 'atelier_sns_youtube_url' ) ) ),
+	'Instagram' => array(
+		'icon' => get_theme_file_uri( '/images/instagram-brands-solid-full.svg' ),
+		'url'  => (string) get_theme_mod( 'atelier_sns_instagram_url', atelier_default( 'atelier_sns_instagram_url' ) ),
+	),
+	'X'   => array(
+		'icon' => get_theme_file_uri( '/images/x-twitter-brands-solid-full.svg' ),
+		'url'  => (string) get_theme_mod( 'atelier_sns_twitter_url', atelier_default( 'atelier_sns_twitter_url' ) ),
+	),
+	'YouTube'   => array(
+		'icon' => get_theme_file_uri( '/images/youtube-brands-solid-full.svg' ),
+		'url'  => (string) get_theme_mod( 'atelier_sns_youtube_url', atelier_default( 'atelier_sns_youtube_url' ) ),
+	),
 );
 ?>
 
@@ -45,7 +54,11 @@ $sns_links = array(
 					<?php foreach ( $sns_links as $label => $data ) : ?>
 						<?php if ( '' === $data['url'] ) { continue; } ?>
 						<a href="<?php echo esc_url( $data['url'] ); ?>" rel="noopener" target="_blank">
-							<span class="sns-icon"><?php echo esc_html( $data['icon'] ); ?></span>
+							<span
+								class="sns-icon"
+								style="mask-image: url('<?php echo esc_url( $data['icon'] ); ?>'); -webkit-mask-image: url('<?php echo esc_url( $data['icon'] ); ?>');"
+								aria-hidden="true"
+							></span>
 							<span><?php echo esc_html( $label ); ?></span>
 						</a>
 					<?php endforeach; ?>
