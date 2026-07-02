@@ -1504,6 +1504,7 @@ body {
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-rows: minmax(0, 1fr);
   position: relative;
   transform: translateY(18px);
   transition: transform 0.38s ease;
@@ -1516,7 +1517,7 @@ body {
 
 .news-detail-modal-photo {
   position: relative;
-  min-height: 280px;
+  min-height: 0;
   background: #161514;
   overflow: hidden;
 }
@@ -1538,8 +1539,7 @@ body {
   flex-direction: column;
   gap: 0.35rem;
   min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
 }
 
 .news-detail-modal-body .modal-category {
@@ -1560,12 +1560,90 @@ body {
 }
 
 .news-detail-modal-article {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
   font-family: "Zen Old Mincho", serif;
   font-weight: 200;
   font-size: clamp(0.76rem, 1.65vw, 0.82rem);
   line-height: 2.15;
   letter-spacing: 0.06em;
   color: var(--color-gray);
+}
+
+/* WebKit（Chrome / Edge / Safari）: scrollbar-width は使わず疑似要素で制御 */
+.news-detail-modal-article::-webkit-scrollbar {
+  width: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.news-detail-modal-article::-webkit-scrollbar-button,
+.news-detail-modal-article::-webkit-scrollbar-button:vertical:start:decrement,
+.news-detail-modal-article::-webkit-scrollbar-button:vertical:end:increment,
+.news-detail-modal-article::-webkit-scrollbar-button:single-button:vertical:decrement,
+.news-detail-modal-article::-webkit-scrollbar-button:single-button:vertical:increment,
+.news-detail-modal-article::-webkit-scrollbar-button:double-button:vertical:decrement,
+.news-detail-modal-article::-webkit-scrollbar-button:double-button:vertical:increment {
+  display: none;
+  width: 0;
+  height: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.news-detail-modal-article::-webkit-scrollbar-corner {
+  display: none;
+  background: transparent;
+}
+
+.news-detail-modal-article::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.news-detail-modal-article::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+@media (hover: hover) {
+  .news-detail-modal-article:hover::-webkit-scrollbar-thumb {
+    background: rgba(106, 106, 106, 0.4);
+  }
+
+  .news-detail-modal-article:hover::-webkit-scrollbar-thumb:hover {
+    background: rgba(106, 106, 106, 0.55);
+  }
+}
+
+@media (hover: none) {
+  .news-detail-modal-article::-webkit-scrollbar-thumb {
+    background: rgba(106, 106, 106, 0.35);
+  }
+}
+
+/* Firefox のみ: scrollbar-width は WebKit 疑似要素を無効化するため分離 */
+@supports not selector(::-webkit-scrollbar) {
+  .news-detail-modal-article {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  @media (hover: hover) {
+    .news-detail-modal-article:hover {
+      scrollbar-color: rgba(106, 106, 106, 0.4) transparent;
+    }
+  }
+
+  @media (hover: none) {
+    .news-detail-modal-article {
+      scrollbar-color: rgba(106, 106, 106, 0.35) transparent;
+    }
+  }
 }
 
 .news-detail-modal-article p + p {
@@ -2228,11 +2306,15 @@ body {
 @media (max-width: 900px) {
   .news-detail-modal-card {
     grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
     max-height: min(94dvh, 900px);
   }
   .news-detail-modal-photo {
     min-height: min(36vh, 260px);
     max-height: 40vh;
+  }
+  .news-detail-modal-body {
+    min-height: 0;
   }
 }
 

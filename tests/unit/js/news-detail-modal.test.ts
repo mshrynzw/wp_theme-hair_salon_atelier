@@ -50,6 +50,29 @@ describe('initNewsDetailModal', () => {
     expect(document.body.style.overflow).toBe('hidden');
   });
 
+  it('resets article scroll position when opening modal', () => {
+    setupModalDom(
+      JSON.stringify({
+        tag: 'お知らせ',
+        title: '長文テスト',
+        date: '2026.06.14',
+        imageSrc: 'https://example.test/news.jpg',
+        imageAlt: 'ニュース画像',
+        html: '<p>本文です</p>',
+      })
+    );
+    initNewsDetailModal();
+
+    const article = document.getElementById('news-detail-modal-article') as HTMLDivElement | null;
+    expect(article).not.toBeNull();
+    if (!article) return;
+
+    article.scrollTop = 120;
+    document.querySelector<HTMLButtonElement>('.news-card')?.click();
+
+    expect(article.scrollTop).toBe(0);
+  });
+
   it('does not open modal when detail JSON is invalid', () => {
     setupModalDom('{invalid json');
     initNewsDetailModal();

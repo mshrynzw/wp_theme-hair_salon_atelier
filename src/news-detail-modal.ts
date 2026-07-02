@@ -55,6 +55,7 @@ export function initNewsDetailModal(): void {
     dateEl.textContent = data.date;
     titleEl.textContent = data.title;
     articleEl.innerHTML = data.html;
+    articleEl.scrollTop = 0;
 
     imgEl.src = data.imageSrc;
     imgEl.alt = data.imageAlt;
