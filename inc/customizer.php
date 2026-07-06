@@ -106,7 +106,7 @@ function atelier_customize_register( $wp_customize ) {
 		),
 		'atelier_statement_body'    => array(
 			'default'  => atelier_default( 'atelier_statement_body' ),
-			'label'    => __( '本文（改行2つで段落、1つで <br>）', 'hair-salon-atelier' ),
+			'label'    => __( '本文（改行1つで改行、空行で余白）', 'hair-salon-atelier' ),
 			'type'     => 'textarea',
 			'sanitize' => 'sanitize_textarea_field',
 		),
@@ -379,25 +379,27 @@ function atelier_get_statement_title_html() {
 }
 
 /**
- * Statement 本文（2連改行 → 段落、1連改行 → <br>）。
+ * Statement 本文の生テキストを HTML に変換（sample-html と同様に 1 段落 + nl2br）。
+ *
+ * @param string $raw 改行入り本文。
+ * @return string sanitize 済み HTML。
+ */
+function atelier_format_statement_body_html( $raw ) {
+	$raw = (string) $raw;
+	if ( '' === trim( $raw ) ) {
+		return '';
+	}
+	return '<p>' . nl2br( esc_html( $raw ) ) . '</p>';
+}
+
+/**
+ * Statement 本文（1連改行 → <br>、空行 → 余白）。
  *
  * @return string
  */
 function atelier_get_statement_body_html() {
 	$raw = (string) get_theme_mod( 'atelier_statement_body', atelier_default( 'atelier_statement_body' ) );
-	$paragraphs = preg_split( '/\r?\n\r?\n+/', $raw );
-	if ( ! is_array( $paragraphs ) || empty( $paragraphs ) ) {
-		return '';
-	}
-	$out = '';
-	foreach ( $paragraphs as $p ) {
-		$p = trim( $p );
-		if ( '' === $p ) {
-			continue;
-		}
-		$out .= '<p>' . nl2br( esc_html( $p ) ) . '</p>';
-	}
-	return $out;
+	return atelier_format_statement_body_html( $raw );
 }
 
 /**
