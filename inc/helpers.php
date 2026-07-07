@@ -224,6 +224,135 @@ function atelier_text_with_breaks( $raw ) {
 }
 
 /**
+ * カスタムロゴの推奨サイズ（カスタマイザー表示・add_theme_support で共用）。
+ *
+ * @return array{width: int, height: int}
+ */
+function atelier_get_custom_logo_recommended_size() {
+	return array(
+		'width'  => 200,
+		'height' => 48,
+	);
+}
+
+/**
+ * カスタマイザー「ロゴ」コントロールのラベル文言。
+ *
+ * @return string
+ */
+function atelier_get_custom_logo_label() {
+	$size = atelier_get_custom_logo_recommended_size();
+
+	return sprintf(
+		/* translators: 1: recommended width in px, 2: recommended height in px */
+		__( 'ロゴ（サイズ：%1$dpx × %2$dpx 推奨）', 'hair-salon-atelier' ),
+		$size['width'],
+		$size['height']
+	);
+}
+
+/**
+ * サイトロゴの HTML を組み立てる（テスト可能な純粋ロジック）。
+ *
+ * @param array{site_name: string, tagline: string, home_url: string, image_html: string} $context 表示コンテキスト。
+ * @param array{variant?: string, link?: bool, wrapper_class?: string, image_class?: string, show_tagline?: bool} $args 表示オプション。
+ * @return string
+ */
+function atelier_build_site_logo_html( array $context, array $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'variant'        => 'header',
+			'link'           => null,
+			'wrapper_class'  => '',
+			'image_class'    => 'site-logo-image',
+			'show_tagline'   => null,
+		)
+	);
+
+	$site_name  = (string) ( $context['site_name'] ?? '' );
+	$tagline    = (string) ( $context['tagline'] ?? '' );
+	$home_url   = (string) ( $context['home_url'] ?? '/' );
+	$image_html = (string) ( $context['image_html'] ?? '' );
+
+	$variant       = (string) $args['variant'];
+	$wrapper_class = '' !== (string) $args['wrapper_class']
+		? (string) $args['wrapper_class']
+		: ( 'footer' === $variant ? 'footer-logo' : 'logo' );
+	$link          = null !== $args['link'] ? (bool) $args['link'] : ( 'header' === $variant );
+	$show_tagline  = null !== $args['show_tagline']
+		? (bool) $args['show_tagline']
+		: ( 'header' === $variant && '' === trim( $image_html ) );
+
+	$aria_label = sprintf(
+		/* translators: %s: site name */
+		__( '%s トップへ', 'hair-salon-atelier' ),
+		$site_name
+	);
+
+	$inner_html = '';
+	if ( '' !== trim( $image_html ) ) {
+		$inner_html = $image_html;
+	} else {
+		$inner_html = esc_html( $site_name );
+		if ( $show_tagline && '' !== $tagline ) {
+			$inner_html .= '<span>' . esc_html( $tagline ) . '</span>';
+		}
+	}
+
+	if ( $link ) {
+		return sprintf(
+			'<a href="%1$s" class="%2$s" aria-label="%3$s">%4$s</a>',
+			esc_url( $home_url ),
+			esc_attr( $wrapper_class ),
+			esc_attr( $aria_label ),
+			$inner_html
+		);
+	}
+
+	return sprintf(
+		'<p class="%1$s">%2$s</p>',
+		esc_attr( $wrapper_class ),
+		$inner_html
+	);
+}
+
+/**
+ * ヘッダー / フッター向けにサイトロゴを出力する。
+ *
+ * @param array{variant?: string, link?: bool, wrapper_class?: string, image_class?: string, show_tagline?: bool} $args 表示オプション。
+ */
+function atelier_render_site_logo( array $args = array() ) {
+	$site_name  = (string) get_bloginfo( 'name', 'display' );
+	$image_html = '';
+
+	if ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) {
+		$logo_id = (int) get_theme_mod( 'custom_logo' );
+		if ( $logo_id > 0 ) {
+			$image_html = wp_get_attachment_image(
+				$logo_id,
+				'full',
+				false,
+				array(
+					'class' => isset( $args['image_class'] ) ? (string) $args['image_class'] : 'site-logo-image',
+					'alt'   => $site_name,
+				)
+			);
+		}
+	}
+
+	$context = array(
+		'site_name'  => $site_name,
+		'tagline'    => (string) get_bloginfo( 'description', 'display' ),
+		'home_url'   => (string) home_url( '/' ),
+		'image_html' => is_string( $image_html ) ? $image_html : '',
+	);
+
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- atelier_build_site_logo_html() escapes.
+	echo atelier_build_site_logo_html( $context, $args );
+}
+
+/**
  * NEWS 詳細モーダル用の本文 HTML を整形する。
  *
  * @param string $filtered_html `the_content` フィルター適用済み HTML。

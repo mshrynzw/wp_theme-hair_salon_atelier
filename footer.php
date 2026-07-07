@@ -38,7 +38,7 @@ $sns_links = array(
 
 		<div class="footer-grid-mid">
 			<div>
-				<p class="footer-logo"><?php echo esc_html( get_bloginfo( 'name', 'display' ) ); ?></p>
+				<?php atelier_render_site_logo( array( 'variant' => 'footer' ) ); ?>
 				<?php
 				$footer_eyebrow = get_bloginfo( 'description', 'display' );
 				if ( '' !== $footer_eyebrow ) :

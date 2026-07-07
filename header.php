@@ -17,15 +17,7 @@ defined( 'ABSPATH' ) || exit;
 <?php wp_body_open(); ?>
 
 <header id="header" role="banner">
-	<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: site name */ __( '%s トップへ', 'hair-salon-atelier' ), get_bloginfo( 'name', 'display' ) ) ); ?>">
-		<?php echo esc_html( get_bloginfo( 'name', 'display' ) ); ?>
-		<?php
-		$tagline = get_bloginfo( 'description', 'display' );
-		if ( '' !== $tagline ) :
-			?>
-			<span><?php echo esc_html( $tagline ); ?></span>
-		<?php endif; ?>
-	</a>
+	<?php atelier_render_site_logo( array( 'variant' => 'header' ) ); ?>
 
 	<nav class="site-nav" aria-label="<?php esc_attr_e( 'メインナビゲーション', 'hair-salon-atelier' ); ?>">
 		<ul class="site-nav-list">

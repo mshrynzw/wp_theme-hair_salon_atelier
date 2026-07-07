@@ -307,6 +307,22 @@ function atelier_customize_register( $wp_customize ) {
 add_action( 'customize_register', 'atelier_customize_register' );
 
 /**
+ * サイト基本情報のカスタムロゴコントロール文言を調整する。
+ *
+ * @param WP_Customize_Manager $wp_customize Manager。
+ */
+function atelier_customize_site_identity_logo( $wp_customize ) {
+	$control = $wp_customize->get_control( 'custom_logo' );
+	if ( ! $control ) {
+		return;
+	}
+
+	$control->label       = atelier_get_custom_logo_label();
+	$control->description = __( '透明背景の PNG または SVG を推奨します。', 'hair-salon-atelier' );
+}
+add_action( 'customize_register', 'atelier_customize_site_identity_logo', 20 );
+
+/**
  * 設定 + コントロールを 1 行で登録するヘルパー。
  *
  * @param WP_Customize_Manager       $wp_customize Manager。

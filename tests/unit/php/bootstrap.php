@@ -129,6 +129,23 @@ if (! function_exists('esc_attr')) {
 	}
 }
 
+if (! function_exists('wp_parse_args')) {
+	/**
+	 * @param array<string, mixed>|object $args
+	 * @param array<string, mixed>        $defaults
+	 * @return array<string, mixed>
+	 */
+	function wp_parse_args($args, $defaults = array()): array {
+		if (is_object($args)) {
+			$parsed = get_object_vars($args);
+		} else {
+			$parsed = (array) $args;
+		}
+
+		return array_merge($defaults, $parsed);
+	}
+}
+
 if (! function_exists('wp_kses_post')) {
 	function wp_kses_post($data): string {
 		$data = (string) $data;

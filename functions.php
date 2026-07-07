@@ -22,7 +22,16 @@ function atelier_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'automatic-feed-links' );
-	add_theme_support( 'custom-logo' );
+	$logo_size = atelier_get_custom_logo_recommended_size();
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => $logo_size['height'],
+			'width'       => $logo_size['width'],
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
 	add_theme_support(
 		'html5',
 		array(
