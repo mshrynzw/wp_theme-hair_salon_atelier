@@ -38,7 +38,7 @@ function atelier_register_gallery_item_cpt() {
 			'has_archive'         => true,
 			'show_ui'             => true,
 			'show_in_menu'        => true,
-			'show_in_nav_menus'   => false,
+			'show_in_nav_menus'   => true,
 			'show_in_admin_bar'   => true,
 			'show_in_rest'        => true,
 			'menu_icon'           => 'dashicons-format-gallery',

@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
 
 	<nav class="mobile-menu-nav" aria-label="<?php esc_attr_e( 'モバイルナビゲーション', 'hair-salon-atelier' ); ?>">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Top', 'hair-salon-atelier' ); ?></a>
-		<?php foreach ( atelier_get_nav_items() as $item ) : ?>
-			<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( ucfirst( strtolower( $item['label'] ) ) ); ?></a>
-		<?php endforeach; ?>
+		<?php atelier_render_primary_nav_links( array( 'title_case' => true ) ); ?>
 		<a href="#" class="hero-cta-primary" data-reserve-open data-mobile-menu-close>RESERVE</a>
 	</nav>
 </div>

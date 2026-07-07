@@ -20,16 +20,7 @@ defined( 'ABSPATH' ) || exit;
 	<?php atelier_render_site_logo( array( 'variant' => 'header' ) ); ?>
 
 	<nav class="site-nav" aria-label="<?php esc_attr_e( 'メインナビゲーション', 'hair-salon-atelier' ); ?>">
-		<ul class="site-nav-list">
-			<?php foreach ( atelier_get_nav_items() as $item ) : ?>
-				<li>
-					<a
-						href="<?php echo esc_url( $item['url'] ); ?>"
-						<?php echo ! empty( $item['active'] ) ? 'aria-current="page"' : ''; ?>
-					><?php echo esc_html( $item['label'] ); ?></a>
-				</li>
-			<?php endforeach; ?>
-		</ul>
+		<?php atelier_render_primary_nav(); ?>
 	</nav>
 
 	<div class="header-actions">

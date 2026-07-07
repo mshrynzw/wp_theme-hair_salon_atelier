@@ -69,9 +69,7 @@ $sns_links = array(
 				<p class="footer-nav-title"><?php esc_html_e( 'NAVIGATION', 'hair-salon-atelier' ); ?></p>
 				<nav class="footer-nav" aria-label="<?php esc_attr_e( 'フッターナビゲーション', 'hair-salon-atelier' ); ?>">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Top', 'hair-salon-atelier' ); ?></a>
-					<?php foreach ( atelier_get_nav_items() as $item ) : ?>
-						<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( ucfirst( strtolower( $item['label'] ) ) ); ?></a>
-					<?php endforeach; ?>
+					<?php atelier_render_primary_nav_links( array( 'title_case' => true ) ); ?>
 					<a href="#" data-reserve-open><?php esc_html_e( 'Reserve', 'hair-salon-atelier' ); ?></a>
 				</nav>
 			</div>
