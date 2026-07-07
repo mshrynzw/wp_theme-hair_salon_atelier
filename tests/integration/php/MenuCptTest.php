@@ -34,7 +34,7 @@ class MenuCptTest extends WP_UnitTestCase {
 		self::assertTrue( $post_type->public );
 		self::assertTrue( $post_type->has_archive );
 		self::assertTrue( $post_type->show_in_rest );
-		self::assertSame( 'works', $post_type->rewrite['slug'] );
+		self::assertSame( 'gallery', $post_type->rewrite['slug'] );
 		self::assertTrue( post_type_supports( 'gallery_item', 'thumbnail' ) );
 		self::assertTrue( post_type_supports( 'gallery_item', 'page-attributes' ) );
 	}

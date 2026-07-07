@@ -17,10 +17,10 @@ defined( 'ABSPATH' ) || exit;
 		<div class="modal-photo" id="modal-photo">
 			<img id="modal-photo-img" alt="" decoding="async" />
 		</div>
-		<div class="modal-body">
+		<div class="modal-body atelier-modal-scroll">
 			<p class="modal-category" id="modal-category"></p>
 			<h2 class="modal-title" id="modal-title"></h2>
-			<p class="modal-description" id="modal-desc"></p>
+			<div class="modal-description atelier-entry-content" id="modal-desc"></div>
 			<div class="modal-meta">
 				<div>
 					<p class="modal-meta-label">STYLIST</p>

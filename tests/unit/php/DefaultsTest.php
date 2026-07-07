@@ -14,6 +14,7 @@ final class DefaultsTest extends TestCase {
 		self::assertSame('Hair Atelier — Tokyo', atelier_default('atelier_hero_eyebrow'));
 		self::assertSame('03-0000-0000', atelier_default('atelier_shop_phone'));
 		self::assertSame('', atelier_default('atelier_sns_instagram_url'));
+		self::assertStringContainsString('サロンで手がけたスタイル', atelier_default('atelier_gallery_archive_intro'));
 	}
 
 	public function test_returns_empty_string_for_unknown_key(): void {

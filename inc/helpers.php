@@ -30,7 +30,7 @@ function atelier_get_nav_items() {
 		$menu_archive = home_url( '/menu/' );
 	}
 
-	$gallery_url = is_front_page() ? '#gallery' : home_url( '/#gallery' );
+	$gallery_archive = atelier_get_gallery_archive_url();
 
 	$items = array(
 		array(
@@ -49,10 +49,9 @@ function atelier_get_nav_items() {
 			'active' => atelier_is_menu_context(),
 		),
 		array(
-			'url'    => $gallery_url,
+			'url'    => $gallery_archive,
 			'label'  => __( 'GALLERY', 'hair-salon-atelier' ),
-			'active' => false,
-			'anchor' => 'gallery',
+			'active' => atelier_is_gallery_context(),
 		),
 	);
 
@@ -87,6 +86,18 @@ function atelier_is_menu_context() {
 		return true;
 	}
 	if ( is_tax( 'menu_category' ) ) {
+		return true;
+	}
+	return false;
+}
+
+/**
+ * GALLERY 系の表示中かを判定。
+ *
+ * @return bool
+ */
+function atelier_is_gallery_context() {
+	if ( is_post_type_archive( 'gallery_item' ) || is_singular( 'gallery_item' ) ) {
 		return true;
 	}
 	return false;
@@ -372,12 +383,12 @@ function atelier_prepare_news_detail_html( $filtered_html, $excerpt = '' ) {
 }
 
 /**
- * 投稿本文を NEWS 詳細モーダル用 HTML に変換する。
+ * 投稿本文を詳細モーダル用 HTML に変換する（NEWS / GALLERY 共通）。
  *
  * @param int|WP_Post|null $post_obj 投稿。
  * @return string
  */
-function atelier_get_news_detail_html( $post_obj = null ) {
+function atelier_get_post_detail_html( $post_obj = null ) {
 	$post_obj = get_post( $post_obj );
 	if ( ! $post_obj instanceof WP_Post ) {
 		return '';
@@ -394,6 +405,26 @@ function atelier_get_news_detail_html( $post_obj = null ) {
 	$post = $previous_post;
 
 	return atelier_prepare_news_detail_html( $filtered, $post_obj->post_excerpt );
+}
+
+/**
+ * 投稿本文を NEWS 詳細モーダル用 HTML に変換する。
+ *
+ * @param int|WP_Post|null $post_obj 投稿。
+ * @return string
+ */
+function atelier_get_news_detail_html( $post_obj = null ) {
+	return atelier_get_post_detail_html( $post_obj );
+}
+
+/**
+ * 投稿本文を GALLERY 詳細モーダル用 HTML に変換する。
+ *
+ * @param int|WP_Post|null $post_obj 投稿。
+ * @return string
+ */
+function atelier_get_gallery_detail_html( $post_obj = null ) {
+	return atelier_get_post_detail_html( $post_obj );
 }
 
 /**
@@ -459,6 +490,8 @@ function atelier_default( $key ) {
 			'atelier_menu_hero_title_html'     => 'メニュー <em>— Menu</em>',
 			'atelier_menu_hero_intro'          => '料金は税込表示です。施術内容やお悩みに合わせて、カウンセリングのうえご提案いたします。',
 			'atelier_menu_footnote'            => "※ 表示価格はすべて税込です。\n※ 髪の長さ・量によって価格が異なる場合があります。カウンセリング時にお見積もりいたします。",
+			// GALLERY アーカイブ.
+			'atelier_gallery_archive_intro'    => 'サロンで手がけたスタイルの一部をご紹介します。カードをクリックすると、施術内容や担当スタイリストの詳細をご覧いただけます。',
 			// SNS.
 			'atelier_sns_instagram_url'        => '',
 			'atelier_sns_twitter_url'          => '',

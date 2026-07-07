@@ -85,9 +85,13 @@ $gallery_posts = atelier_get_gallery_items_front();
 				<p class="section-eyebrow">Where hair becomes art</p>
 				<h2 class="section-title"><?php esc_html_e( '作品', 'hair-salon-atelier' ); ?> <em>— Gallery</em></h2>
 			</div>
-			<p class="fade-up" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:0.6rem;letter-spacing:0.25em;color:var(--color-gray);transition-delay:0.1s;">
-				<?php esc_html_e( 'クリックで詳細を見る', 'hair-salon-atelier' ); ?>
-			</p>
+			<?php
+			$gallery_url = atelier_get_gallery_archive_url();
+			?>
+			<a href="<?php echo esc_url( (string) $gallery_url ); ?>" class="section-link fade-up" style="transition-delay:0.1s;">
+				ALL GALLERY
+				<span class="hr"></span>
+			</a>
 		</div>
 
 		<?php if ( ! empty( $gallery_posts ) ) : ?>

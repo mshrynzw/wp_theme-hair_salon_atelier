@@ -1,12 +1,37 @@
 /**
  * GALLERY モーダル。
- * `.gallery-item` の data-* 属性から内容を取り出して #modal-overlay に表示する。
  *
- * 必須 data 属性:
- *   data-gallery-category, data-gallery-title, data-gallery-desc,
- *   data-gallery-staff, data-gallery-menu, data-gallery-img,
- *   data-gallery-object-position（任意）
+ * `.gallery-item[data-gallery-id]` と、同 ID の
+ * `script[type="application/json"][data-gallery-detail="<id>"]` を組み合わせて表示する。
+ * JSON 形は { category, title, stylist, menu, imageSrc, imageAlt, imageObjectPosition?, html }。
  */
+
+type GalleryDetail = {
+  category: string;
+  title: string;
+  stylist: string;
+  menu: string;
+  imageSrc: string;
+  imageAlt: string;
+  imageObjectPosition?: string;
+  html: string;
+};
+
+function loadDetail(id: string): GalleryDetail | null {
+  const tpl = document.querySelector<HTMLScriptElement>(
+    `script[type="application/json"][data-gallery-detail="${CSS.escape(id)}"]`
+  );
+  if (!tpl?.textContent) return null;
+
+  try {
+    const parsed = JSON.parse(tpl.textContent) as GalleryDetail;
+    if (!parsed || typeof parsed.title !== 'string') return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 export function initGalleryModal(): void {
   const overlay = document.getElementById('modal-overlay');
   if (!overlay) return;
@@ -16,30 +41,35 @@ export function initGalleryModal(): void {
   const descEl = document.getElementById('modal-desc');
   const staffEl = document.getElementById('modal-staff');
   const menuEl = document.getElementById('modal-menu');
+  const bodyEl = overlay.querySelector<HTMLElement>('.modal-body');
   const imgEl = document.getElementById('modal-photo-img') as HTMLImageElement | null;
 
-  if (!categoryEl || !titleEl || !descEl || !staffEl || !menuEl || !imgEl) {
+  if (!categoryEl || !titleEl || !descEl || !staffEl || !menuEl || !imgEl || !bodyEl) {
     return;
   }
 
   let lastFocus: HTMLElement | null = null;
 
   const open = (trigger: HTMLElement): void => {
-    const data = trigger.dataset;
-    if (!data.galleryTitle) return;
+    const galleryId = trigger.dataset.galleryId;
+    if (!galleryId) return;
+
+    const data = loadDetail(galleryId);
+    if (!data) return;
 
     lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
-    categoryEl.textContent = data.galleryCategory ?? '';
-    titleEl.textContent = data.galleryTitle;
-    descEl.textContent = data.galleryDesc ?? '';
-    staffEl.textContent = data.galleryStaff ?? '';
-    menuEl.textContent = data.galleryMenu ?? '';
+    categoryEl.textContent = data.category;
+    titleEl.textContent = data.title;
+    descEl.innerHTML = data.html;
+    staffEl.textContent = data.stylist;
+    menuEl.textContent = data.menu;
+    bodyEl.scrollTop = 0;
 
-    if (data.galleryImg) {
-      imgEl.src = data.galleryImg;
-      imgEl.alt = `「${data.galleryTitle}」の作品イメージ`;
-      imgEl.style.objectPosition = data.galleryObjectPosition ?? 'center 40%';
+    if (data.imageSrc) {
+      imgEl.src = data.imageSrc;
+      imgEl.alt = data.imageAlt || `「${data.title}」の作品イメージ`;
+      imgEl.style.objectPosition = data.imageObjectPosition ?? 'center 40%';
     }
 
     overlay.classList.add('visible');
@@ -63,6 +93,7 @@ export function initGalleryModal(): void {
       imgEl.removeAttribute('src');
       imgEl.alt = '';
       imgEl.style.objectPosition = '';
+      descEl.innerHTML = '';
       lastFocus?.focus();
       lastFocus = null;
     }, 300);

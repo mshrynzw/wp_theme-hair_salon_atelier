@@ -30,19 +30,27 @@ if ( '' !== $grid_class ) {
 	$classes[] = $grid_class;
 }
 $style = $delay > 0 ? sprintf( 'transition-delay: %.2fs;', $delay ) : '';
+
+$gallery_id = 'gallery-' . (int) $item['id'];
+$object_pos = (string) $item['object_position'];
+$gallery_detail = array(
+	'category'            => (string) $item['category'],
+	'title'               => (string) $item['title'],
+	'stylist'             => (string) $item['stylist'],
+	'menu'                => (string) $item['menu'],
+	'imageSrc'            => (string) $item['img_url'],
+	'imageAlt'            => (string) $item['img_alt'],
+	'imageObjectPosition' => '' !== $object_pos ? $object_pos : 'center 40%',
+	'html'                => atelier_get_gallery_detail_html( (int) $item['id'] ),
+);
 ?>
 <button
 	type="button"
 	class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
 	<?php if ( '' !== $style ) : ?>style="<?php echo esc_attr( $style ); ?>"<?php endif; ?>
 	data-gallery-item
-	data-gallery-category="<?php echo esc_attr( (string) $item['category'] ); ?>"
-	data-gallery-title="<?php echo esc_attr( (string) $item['title'] ); ?>"
-	data-gallery-desc="<?php echo esc_attr( (string) $item['description'] ); ?>"
-	data-gallery-staff="<?php echo esc_attr( (string) $item['stylist'] ); ?>"
-	data-gallery-menu="<?php echo esc_attr( (string) $item['menu'] ); ?>"
-	data-gallery-img="<?php echo esc_url( (string) $item['img_url'] ); ?>"
-	data-gallery-object-position="<?php echo esc_attr( (string) $item['object_position'] ); ?>"
+	data-gallery-id="<?php echo esc_attr( $gallery_id ); ?>"
+	aria-haspopup="dialog"
 	aria-label="<?php echo esc_attr( sprintf( /* translators: %s: 作品タイトル */ __( '作品「%s」を開く', 'hair-salon-atelier' ), (string) $item['title'] ) ); ?>"
 >
 	<div class="gallery-item-inner">
@@ -64,3 +72,7 @@ $style = $delay > 0 ? sprintf( 'transition-delay: %.2fs;', $delay ) : '';
 		</div>
 	</div>
 </button>
+
+<script type="application/json" data-gallery-detail="<?php echo esc_attr( $gallery_id ); ?>">
+<?php echo wp_json_encode( $gallery_detail, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); ?>
+</script>

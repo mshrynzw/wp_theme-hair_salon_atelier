@@ -100,6 +100,9 @@ function atelier_body_class( $classes ) {
 	if ( atelier_is_staff_context() ) {
 		$classes[] = 'is-staff-context';
 	}
+	if ( atelier_is_gallery_context() ) {
+		$classes[] = 'is-gallery-context';
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'atelier_body_class' );

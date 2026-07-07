@@ -46,13 +46,46 @@ function atelier_register_gallery_item_cpt() {
 			'capability_type'     => 'post',
 			'supports'            => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ),
 			'rewrite'             => array(
-				'slug'       => 'works',
+				'slug'       => 'gallery',
 				'with_front' => false,
 			),
 		)
 	);
 }
 add_action( 'init', 'atelier_register_gallery_item_cpt', 0 );
+
+/**
+ * ギャラリー CPT のアーカイブスラッグ（リライトルール再生成の判定用）。
+ *
+ * @return string
+ */
+function atelier_gallery_archive_slug() {
+	return 'gallery';
+}
+
+/**
+ * テーマ有効化時: ギャラリーアーカイブのリライトルールを更新。
+ */
+function atelier_gallery_on_switch_theme() {
+	flush_rewrite_rules( false );
+	update_option( 'atelier_gallery_rewrite_slug', atelier_gallery_archive_slug(), false );
+}
+add_action( 'after_switch_theme', 'atelier_gallery_on_switch_theme' );
+
+/**
+ * スラッグ変更後など、リライトルールが古い場合に 1 回だけ再生成する。
+ */
+function atelier_gallery_maybe_flush_rewrite_rules() {
+	$expected = atelier_gallery_archive_slug();
+	$stored   = (string) get_option( 'atelier_gallery_rewrite_slug', '' );
+	if ( $expected === $stored ) {
+		return;
+	}
+
+	flush_rewrite_rules( false );
+	update_option( 'atelier_gallery_rewrite_slug', $expected, false );
+}
+add_action( 'init', 'atelier_gallery_maybe_flush_rewrite_rules', 99 );
 
 /**
  * 投稿メタ: 作品の補足情報。
@@ -190,6 +223,48 @@ function atelier_gallery_item_meta_save( $post_id ) {
 add_action( 'save_post_gallery_item', 'atelier_gallery_item_meta_save' );
 
 /**
+ * ギャラリーアーカイブ URL。
+ *
+ * @return string
+ */
+function atelier_get_gallery_archive_url() {
+	$url = get_post_type_archive_link( 'gallery_item' );
+	return is_string( $url ) && '' !== $url ? $url : home_url( '/gallery/' );
+}
+
+/**
+ * カスタマイザー: ギャラリー一覧ページ向け文言。
+ *
+ * @param WP_Customize_Manager $wp_customize Manager。
+ */
+function atelier_gallery_customize_register( $wp_customize ) {
+	$wp_customize->add_section(
+		'atelier_gallery_archive',
+		array(
+			'title'    => __( 'ギャラリーページ', 'hair-salon-atelier' ),
+			'priority' => 42,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'atelier_gallery_archive_intro',
+		array(
+			'default'           => atelier_default( 'atelier_gallery_archive_intro' ),
+			'sanitize_callback' => 'sanitize_textarea_field',
+		)
+	);
+	$wp_customize->add_control(
+		'atelier_gallery_archive_intro',
+		array(
+			'label'   => __( '導入文', 'hair-salon-atelier' ),
+			'section' => 'atelier_gallery_archive',
+			'type'    => 'textarea',
+		)
+	);
+}
+add_action( 'customize_register', 'atelier_gallery_customize_register' );
+
+/**
  * フロント GALLERY 用に先頭 6 件を取得。
  *
  * @return WP_Post[]
@@ -229,7 +304,7 @@ function atelier_get_gallery_items_all() {
  * @param WP_Post $post 投稿。
  * @return array{
  *   id:int, title:string, category:string, subtitle:string, stylist:string, menu:string,
- *   description:string, img_url:string, img_alt:string, object_position:string
+ *   img_url:string, img_alt:string, object_position:string
  * }
  */
 function atelier_format_gallery_item( $post ) {
@@ -240,10 +315,6 @@ function atelier_format_gallery_item( $post ) {
 		$default_url,
 		(string) $post->post_title
 	);
-	$description = $post->post_excerpt;
-	if ( '' === trim( (string) $description ) ) {
-		$description = wp_strip_all_tags( (string) $post->post_content );
-	}
 	return array(
 		'id'              => (int) $post->ID,
 		'title'           => (string) $post->post_title,
@@ -251,7 +322,6 @@ function atelier_format_gallery_item( $post ) {
 		'subtitle'        => (string) get_post_meta( $post->ID, 'atelier_gallery_subtitle', true ),
 		'stylist'         => (string) get_post_meta( $post->ID, 'atelier_gallery_stylist', true ),
 		'menu'            => (string) get_post_meta( $post->ID, 'atelier_gallery_menu', true ),
-		'description'     => trim( (string) $description ),
 		'img_url'         => (string) $img_attrs['url'],
 		'img_alt'         => (string) $img_attrs['alt'],
 		'object_position' => (string) get_post_meta( $post->ID, 'atelier_gallery_object_position', true ),
