@@ -36,6 +36,7 @@ function atelier_setup() {
 			'navigation-widgets',
 		)
 	);
+	add_theme_support( 'wp-block-styles' );
 	add_theme_support(
 		'custom-background',
 		array(

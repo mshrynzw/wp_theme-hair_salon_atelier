@@ -50,6 +50,29 @@ describe('initNewsDetailModal', () => {
     expect(document.body.style.overflow).toBe('hidden');
   });
 
+  it('renders inline image html in article body', () => {
+    const html =
+      '<p>本文です</p><figure class="wp-block-image"><img src="https://example.test/inline.png" alt="inline" /></figure>';
+    setupModalDom(
+      JSON.stringify({
+        tag: 'お知らせ',
+        title: '画像付き記事',
+        date: '2026.06.14',
+        imageSrc: 'https://example.test/news.jpg',
+        imageAlt: 'アイキャッチ',
+        html,
+      })
+    );
+    initNewsDetailModal();
+
+    document.querySelector<HTMLButtonElement>('.news-card')?.click();
+
+    const article = document.getElementById('news-detail-modal-article');
+    expect(article?.querySelector('p')?.textContent).toBe('本文です');
+    expect(article?.querySelector('img')?.getAttribute('src')).toBe('https://example.test/inline.png');
+    expect(article?.querySelector('img')?.getAttribute('alt')).toBe('inline');
+  });
+
   it('resets article scroll position when opening modal', () => {
     setupModalDom(
       JSON.stringify({

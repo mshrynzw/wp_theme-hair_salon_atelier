@@ -36,21 +36,7 @@ foreach ( (array) get_the_tags( $post_obj->ID ) as $post_tag ) {
 }
 $terms_attr = implode( ' ', $term_tokens );
 
-$content = strip_shortcodes( (string) $post_obj->post_content );
-$paragraphs = preg_split( '/\r?\n\r?\n+/', $content );
-$paragraphs = is_array( $paragraphs ) ? $paragraphs : array();
-$html_parts = array();
-foreach ( $paragraphs as $p ) {
-	$p = trim( wp_strip_all_tags( $p ) );
-	if ( '' === $p ) {
-		continue;
-	}
-	$html_parts[] = '<p>' . esc_html( $p ) . '</p>';
-}
-if ( empty( $html_parts ) && '' !== $post_obj->post_excerpt ) {
-	$html_parts[] = '<p>' . esc_html( $post_obj->post_excerpt ) . '</p>';
-}
-$detail_html = implode( '', $html_parts );
+$detail_html = atelier_get_news_detail_html( $post_obj );
 
 $news_detail = array(
 	'tag'                 => $tag,

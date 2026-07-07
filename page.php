@@ -31,7 +31,7 @@ get_header();
 					<div class="single-post-thumb"><?php the_post_thumbnail( 'large' ); ?></div>
 				<?php endif; ?>
 
-				<div class="single-post-content">
+				<div class="single-post-content atelier-entry-content">
 					<?php the_content(); ?>
 				</div>
 			</div>

@@ -224,6 +224,50 @@ function atelier_text_with_breaks( $raw ) {
 }
 
 /**
+ * NEWS 詳細モーダル用の本文 HTML を整形する。
+ *
+ * @param string $filtered_html `the_content` フィルター適用済み HTML。
+ * @param string $excerpt       本文が空のときのフォールバック抜粋。
+ * @return string
+ */
+function atelier_prepare_news_detail_html( $filtered_html, $excerpt = '' ) {
+	$html = wp_kses_post( (string) $filtered_html );
+	if ( '' === trim( wp_strip_all_tags( $html ) ) ) {
+		$excerpt = trim( (string) $excerpt );
+		if ( '' !== $excerpt ) {
+			return '<p>' . esc_html( $excerpt ) . '</p>';
+		}
+		return '';
+	}
+	return $html;
+}
+
+/**
+ * 投稿本文を NEWS 詳細モーダル用 HTML に変換する。
+ *
+ * @param int|WP_Post|null $post_obj 投稿。
+ * @return string
+ */
+function atelier_get_news_detail_html( $post_obj = null ) {
+	$post_obj = get_post( $post_obj );
+	if ( ! $post_obj instanceof WP_Post ) {
+		return '';
+	}
+
+	global $post;
+	$previous_post = $post;
+	$post          = $post_obj;
+	setup_postdata( $post_obj );
+
+	$filtered = apply_filters( 'the_content', get_the_content() );
+
+	wp_reset_postdata();
+	$post = $previous_post;
+
+	return atelier_prepare_news_detail_html( $filtered, $post_obj->post_excerpt );
+}
+
+/**
  * Google マップ埋め込み URL のデフォルト値（唯一の定義元）。
  *
  * カスタマイザー登録（inc/customizer.php）の 'default' と

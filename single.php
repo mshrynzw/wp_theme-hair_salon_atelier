@@ -59,7 +59,7 @@ get_header();
 					</div>
 				<?php endif; ?>
 
-				<div class="single-post-content">
+				<div class="single-post-content atelier-entry-content">
 					<?php the_content(); ?>
 				</div>
 

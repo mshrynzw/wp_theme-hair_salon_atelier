@@ -123,6 +123,31 @@ if (! function_exists('wp_kses')) {
 	}
 }
 
+if (! function_exists('esc_attr')) {
+	function esc_attr($text): string {
+		return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+	}
+}
+
+if (! function_exists('wp_kses_post')) {
+	function wp_kses_post($data): string {
+		$data = (string) $data;
+		$data = preg_replace('@<(script|style)[^>]*?>.*?</\\1>@si', '', $data);
+		return strip_tags(
+			$data,
+			'<p><br><em><strong><a><img><figure><figcaption><ul><ol><li><h1><h2><h3><h4><h5><h6><blockquote>'
+		);
+	}
+}
+
+if (! function_exists('wp_strip_all_tags')) {
+	function wp_strip_all_tags($string, $remove_breaks = false): string {
+		$string = (string) $string;
+		$string = preg_replace('@<(script|style)[^>]*?>.*?</\\1>@si', '', $string);
+		return strip_tags($string);
+	}
+}
+
 require_once dirname(__DIR__, 3) . '/inc/helpers.php';
 require_once dirname(__DIR__, 3) . '/inc/customizer.php';
 require_once dirname(__DIR__, 3) . '/inc/staff.php';

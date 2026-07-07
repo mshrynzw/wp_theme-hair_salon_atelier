@@ -17,7 +17,7 @@ function atelier_register_google_fonts() {
 				'&family=',
 				array(
 					rawurlencode( 'Cormorant Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400' ),
-					rawurlencode( 'Zen Old Mincho:wght@200;300;400' ),
+					rawurlencode( 'Zen Old Mincho:wght@200;300;400;500;600;700;900' ),
 					rawurlencode( 'Zen Kaku Gothic New:wght@300;400;500' ),
 					rawurlencode( 'EB Garamond:ital,wght@0,400;0,500;1,400' ),
 				)
@@ -61,12 +61,14 @@ add_filter( 'wp_resource_hints', 'atelier_resource_hints', 10, 2 );
  * - JS は footer 読込 + type="module" にする。
  */
 function atelier_enqueue_assets() {
+	wp_enqueue_style( 'wp-block-library' );
+
 	$css_path = get_theme_file_path( '/dist/css/app.css' );
 	if ( file_exists( $css_path ) ) {
 		wp_enqueue_style(
 			'atelier-app',
 			get_theme_file_uri() . '/dist/css/app.css',
-			array( 'atelier-google-fonts' ),
+			array( 'atelier-google-fonts', 'wp-block-library' ),
 			(string) filemtime( $css_path )
 		);
 	} else {

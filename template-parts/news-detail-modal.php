@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 			<p class="modal-category" id="news-detail-modal-tag"></p>
 			<p class="news-detail-modal-date" id="news-detail-modal-date"></p>
 			<h2 class="modal-title" id="news-detail-modal-title"></h2>
-			<div class="news-detail-modal-article" id="news-detail-modal-article"></div>
+			<div class="news-detail-modal-article atelier-entry-content" id="news-detail-modal-article"></div>
 		</div>
 	</div>
 </div>
