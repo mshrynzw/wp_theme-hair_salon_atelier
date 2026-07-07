@@ -497,8 +497,7 @@ body {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: auto;
-  gap: 1px;
-  background: var(--color-gray-light);
+  gap: 0.5rem;
   margin-top: 4rem;
 }
 
@@ -506,8 +505,7 @@ body {
 .gallery-archive-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--color-gray-light);
+  gap: 0.5rem;
   margin-top: 3rem;
 }
 
@@ -2374,7 +2372,7 @@ body {
   .gallery-grid,
   .gallery-archive-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 1px;
+    gap: 0.5rem;
   }
   .g1,
   .g2,
