@@ -46,12 +46,6 @@ function atelier_setup() {
 		)
 	);
 	add_theme_support( 'wp-block-styles' );
-	add_theme_support(
-		'custom-background',
-		array(
-			'default-color' => 'fefefe',
-		)
-	);
 
 	load_theme_textdomain( 'hair-salon-atelier', get_theme_file_path( '/languages' ) );
 
