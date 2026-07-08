@@ -66,19 +66,46 @@ if ( '' === $intro ) {
 
 			<?php if ( ! empty( $news_categories ) || ! empty( $news_tags ) ) : ?>
 				<div class="fade-up news-filter" role="group" aria-label="<?php esc_attr_e( '記事の絞り込み', 'hair-salon-atelier' ); ?>">
-					<button type="button" class="news-filter-chip active" data-filter="*" aria-pressed="true">
-						<?php esc_html_e( 'すべて', 'hair-salon-atelier' ); ?>
-					</button>
-					<?php foreach ( $news_categories as $term ) : ?>
-						<button type="button" class="news-filter-chip" data-filter="<?php echo esc_attr( 'category:' . $term->slug ); ?>" aria-pressed="false">
-							<?php echo esc_html( $term->name ); ?>
-						</button>
-					<?php endforeach; ?>
-					<?php foreach ( $news_tags as $term ) : ?>
-						<button type="button" class="news-filter-chip is-tag" data-filter="<?php echo esc_attr( 'post_tag:' . $term->slug ); ?>" aria-pressed="false">
-							<span class="news-filter-hash" aria-hidden="true">#</span><?php echo esc_html( $term->name ); ?>
-						</button>
-					<?php endforeach; ?>
+					<?php if ( ! empty( $news_categories ) ) : ?>
+						<div class="news-filter-row">
+							<p class="news-filter-label"><?php esc_html_e( 'カテゴリー', 'hair-salon-atelier' ); ?></p>
+							<div class="news-filter-chips">
+								<button type="button" class="news-filter-chip active" data-filter-category="*" aria-pressed="true">
+									<?php esc_html_e( 'すべて', 'hair-salon-atelier' ); ?>
+								</button>
+								<?php foreach ( $news_categories as $term ) : ?>
+									<button
+										type="button"
+										class="news-filter-chip"
+										data-filter-category="<?php echo esc_attr( 'category:' . $term->slug ); ?>"
+										aria-pressed="false"
+									>
+										<?php echo esc_html( $term->name ); ?>
+									</button>
+								<?php endforeach; ?>
+							</div>
+						</div>
+					<?php endif; ?>
+					<?php if ( ! empty( $news_tags ) ) : ?>
+						<div class="news-filter-row">
+							<p class="news-filter-label"><?php esc_html_e( 'タグ', 'hair-salon-atelier' ); ?></p>
+							<div class="news-filter-chips">
+								<button type="button" class="news-filter-chip active" data-filter-tag="*" aria-pressed="true">
+									<?php esc_html_e( 'すべて', 'hair-salon-atelier' ); ?>
+								</button>
+								<?php foreach ( $news_tags as $term ) : ?>
+									<button
+										type="button"
+										class="news-filter-chip is-tag"
+										data-filter-tag="<?php echo esc_attr( 'post_tag:' . $term->slug ); ?>"
+										aria-pressed="false"
+									>
+										<?php echo esc_html( $term->name ); ?>
+									</button>
+								<?php endforeach; ?>
+							</div>
+						</div>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 

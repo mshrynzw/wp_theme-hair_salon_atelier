@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { initNewsDetailModal } from '../../../src/news-detail-modal';
+import { initNewsDetailModal, renderNewsDetailTags } from '../../../src/news-detail-modal';
 
 const setupModalDom = (detailJson: string): void => {
   document.body.innerHTML = `
@@ -11,6 +11,7 @@ const setupModalDom = (detailJson: string): void => {
         <button type="button" class="news-detail-modal-close" data-news-close>Close</button>
         <img id="news-detail-modal-img" alt="" />
         <p id="news-detail-modal-tag"></p>
+        <p id="news-detail-modal-tags" hidden></p>
         <p id="news-detail-modal-date"></p>
         <h2 id="news-detail-modal-title"></h2>
         <div id="news-detail-modal-article"></div>
@@ -18,6 +19,25 @@ const setupModalDom = (detailJson: string): void => {
     </div>
   `;
 };
+
+describe('renderNewsDetailTags', () => {
+  it('renders hash-prefixed tag labels', () => {
+    const container = document.createElement('p');
+    renderNewsDetailTags(container, ['キャンペーン', '春']);
+
+    expect(container.hidden).toBe(false);
+    expect(container.textContent).toBe('#キャンペーン #春');
+    expect(container.querySelectorAll('.news-detail-modal-tag-item')).toHaveLength(2);
+  });
+
+  it('hides container when tags are empty', () => {
+    const container = document.createElement('p');
+    renderNewsDetailTags(container, []);
+
+    expect(container.hidden).toBe(true);
+    expect(container.textContent).toBe('');
+  });
+});
 
 describe('initNewsDetailModal', () => {
   it('opens modal with parsed news detail JSON', () => {
@@ -41,6 +61,7 @@ describe('initNewsDetailModal', () => {
 
     expect(overlay?.classList.contains('visible')).toBe(true);
     expect(document.getElementById('news-detail-modal-tag')?.textContent).toBe('お知らせ');
+    expect(document.getElementById('news-detail-modal-tags')?.hidden).toBe(true);
     expect(document.getElementById('news-detail-modal-date')?.textContent).toBe('2026.06.14');
     expect(document.getElementById('news-detail-modal-title')?.textContent).toBe('春のキャンペーン');
     expect(document.getElementById('news-detail-modal-article')?.innerHTML).toBe('<p>本文です</p>');
@@ -48,6 +69,29 @@ describe('initNewsDetailModal', () => {
     expect(image?.alt).toBe('ニュース画像');
     expect(image?.style.objectPosition).toBe('center 45%');
     expect(document.body.style.overflow).toBe('hidden');
+  });
+
+  it('opens modal with post tags between category and date', () => {
+    setupModalDom(
+      JSON.stringify({
+        tag: 'スタイル',
+        tags: ['トレンド', '春夏'],
+        title: 'トレンド特集',
+        date: '2025.11.20',
+        imageSrc: 'https://example.test/news.jpg',
+        imageAlt: 'ニュース画像',
+        html: '<p>本文です</p>',
+      })
+    );
+    initNewsDetailModal();
+
+    document.querySelector<HTMLButtonElement>('.news-card')?.click();
+
+    const tagsEl = document.getElementById('news-detail-modal-tags');
+    expect(document.getElementById('news-detail-modal-tag')?.textContent).toBe('スタイル');
+    expect(tagsEl?.hidden).toBe(false);
+    expect(tagsEl?.textContent).toBe('#トレンド #春夏');
+    expect(document.getElementById('news-detail-modal-date')?.textContent).toBe('2025.11.20');
   });
 
   it('renders inline image html in article body', () => {

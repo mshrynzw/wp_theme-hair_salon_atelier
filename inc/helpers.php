@@ -204,6 +204,28 @@ function atelier_get_post_primary_tag( $post = null ) {
 }
 
 /**
+ * 投稿に紐付くタグ名の一覧を取得。
+ *
+ * @param int|WP_Post|null $post 投稿。
+ * @return string[]
+ */
+function atelier_get_post_tag_names( $post = null ) {
+	$post = get_post( $post );
+	if ( ! $post instanceof WP_Post ) {
+		return array();
+	}
+
+	$names = array();
+	foreach ( (array) get_the_tags( $post->ID ) as $post_tag ) {
+		if ( $post_tag instanceof WP_Term ) {
+			$names[] = (string) $post_tag->name;
+		}
+	}
+
+	return $names;
+}
+
+/**
  * 投稿のアイキャッチ URL / alt を取得（無ければ template-default を返す）。
  *
  * @param int|WP_Post|null $post 投稿。

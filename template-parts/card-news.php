@@ -40,6 +40,7 @@ $detail_html = atelier_get_news_detail_html( $post_obj );
 
 $news_detail = array(
 	'tag'                 => $tag,
+	'tags'                => atelier_get_post_tag_names( $post_obj ),
 	'title'               => (string) $post_obj->post_title,
 	'date'                => $date,
 	'imageSrc'            => $thumb['url'],

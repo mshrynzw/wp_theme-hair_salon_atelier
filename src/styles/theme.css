@@ -1442,11 +1442,34 @@ body {
 
 /* ── NEWS 絞り込みフィルター（カテゴリー / タグ） ── */
 .news-filter {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.news-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem 1.25rem;
+}
+
+.news-filter-label {
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.35em;
+  color: var(--color-gray-mid);
+  margin: 0.45rem 0 0;
+  min-width: 6.5rem;
+}
+
+.news-filter-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 3rem;
-  padding-bottom: 0.25rem;
+  flex: 1;
 }
 
 .news-filter-chip {
@@ -1476,11 +1499,6 @@ body {
   color: var(--color-white);
   background: var(--color-charcoal);
   border-color: var(--color-charcoal);
-}
-
-.news-filter-chip .news-filter-hash {
-  margin-right: 0.15em;
-  opacity: 0.6;
 }
 
 .news-card.is-filtered-out {
@@ -1863,6 +1881,20 @@ body {
 
 .news-detail-modal-body .modal-category {
   margin-bottom: 0.35rem;
+}
+
+.news-detail-modal-tags {
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 300;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  color: var(--color-gray);
+  margin: 0 0 0.5rem;
+  line-height: 1.6;
+}
+
+.news-detail-modal-tag-item {
+  white-space: nowrap;
 }
 
 .news-detail-modal-date {
