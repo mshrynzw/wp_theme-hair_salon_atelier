@@ -286,6 +286,27 @@ function atelier_get_public_staff() {
 }
 
 /**
+ * スタイリストの表示名（日本語名優先）を取得。
+ *
+ * @param int $user_id ユーザー ID。
+ * @return string
+ */
+function atelier_get_stylist_display_name( $user_id ) {
+	$user_id = absint( $user_id );
+	if ( $user_id <= 0 ) {
+		return '';
+	}
+
+	$name_ja = (string) get_user_meta( $user_id, 'atelier_staff_name_ja', true );
+	if ( '' !== $name_ja ) {
+		return $name_ja;
+	}
+
+	$user = get_userdata( $user_id );
+	return $user instanceof WP_User ? (string) $user->display_name : '';
+}
+
+/**
  * フロントに渡しやすい形に整形。
  *
  * @param WP_User $user ユーザー。

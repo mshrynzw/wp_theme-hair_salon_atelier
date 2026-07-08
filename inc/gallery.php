@@ -55,6 +55,41 @@ function atelier_register_gallery_item_cpt() {
 add_action( 'init', 'atelier_register_gallery_item_cpt', 0 );
 
 /**
+ * ギャラリー作品タグ（スタイリストの得意分野と連動）。
+ */
+function atelier_register_gallery_tag_taxonomy() {
+	$labels = array(
+		'name'          => __( '作品タグ', 'hair-salon-atelier' ),
+		'singular_name' => __( '作品タグ', 'hair-salon-atelier' ),
+		'search_items'  => __( 'タグを検索', 'hair-salon-atelier' ),
+		'all_items'     => __( 'すべてのタグ', 'hair-salon-atelier' ),
+		'edit_item'     => __( 'タグを編集', 'hair-salon-atelier' ),
+		'update_item'   => __( 'タグを更新', 'hair-salon-atelier' ),
+		'add_new_item'  => __( '新規タグを追加', 'hair-salon-atelier' ),
+		'new_item_name' => __( '新しいタグ名', 'hair-salon-atelier' ),
+	);
+
+	register_taxonomy(
+		'gallery_tag',
+		array( 'gallery_item' ),
+		array(
+			'labels'            => $labels,
+			'hierarchical'      => false,
+			'public'            => true,
+			'query_var'         => false,
+			'show_ui'           => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'rewrite'           => array(
+				'slug'       => 'gallery-tag',
+				'with_front' => false,
+			),
+		)
+	);
+}
+add_action( 'init', 'atelier_register_gallery_tag_taxonomy', 0 );
+
+/**
  * ギャラリー CPT のアーカイブスラッグ（リライトルール再生成の判定用）。
  *
  * @return string
@@ -69,21 +104,34 @@ function atelier_gallery_archive_slug() {
 function atelier_gallery_on_switch_theme() {
 	flush_rewrite_rules( false );
 	update_option( 'atelier_gallery_rewrite_slug', atelier_gallery_archive_slug(), false );
+	update_option( 'atelier_gallery_rewrite_version', atelier_gallery_rewrite_version(), false );
 }
 add_action( 'after_switch_theme', 'atelier_gallery_on_switch_theme' );
+
+/**
+ * ギャラリー rewrite ルールのバージョン（タクソノミー追加時にインクリメント）。
+ *
+ * @return string
+ */
+function atelier_gallery_rewrite_version() {
+	return '3';
+}
 
 /**
  * スラッグ変更後など、リライトルールが古い場合に 1 回だけ再生成する。
  */
 function atelier_gallery_maybe_flush_rewrite_rules() {
-	$expected = atelier_gallery_archive_slug();
-	$stored   = (string) get_option( 'atelier_gallery_rewrite_slug', '' );
-	if ( $expected === $stored ) {
+	$expected_slug    = atelier_gallery_archive_slug();
+	$expected_version = atelier_gallery_rewrite_version();
+	$stored_slug      = (string) get_option( 'atelier_gallery_rewrite_slug', '' );
+	$stored_version   = (string) get_option( 'atelier_gallery_rewrite_version', '' );
+	if ( $expected_slug === $stored_slug && $expected_version === $stored_version ) {
 		return;
 	}
 
 	flush_rewrite_rules( false );
-	update_option( 'atelier_gallery_rewrite_slug', $expected, false );
+	update_option( 'atelier_gallery_rewrite_slug', $expected_slug, false );
+	update_option( 'atelier_gallery_rewrite_version', $expected_version, false );
 }
 add_action( 'init', 'atelier_gallery_maybe_flush_rewrite_rules', 99 );
 
@@ -114,6 +162,21 @@ function atelier_register_gallery_item_post_meta() {
 			)
 		);
 	}
+
+	register_post_meta(
+		'gallery_item',
+		'atelier_gallery_stylist_id',
+		array(
+			'type'              => 'integer',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+			'auth_callback'     => static function () {
+				return current_user_can( 'edit_posts' );
+			},
+		)
+	);
 }
 add_action( 'init', 'atelier_register_gallery_item_post_meta' );
 
@@ -137,6 +200,9 @@ add_action( 'add_meta_boxes', 'atelier_gallery_item_meta_box' );
  */
 function atelier_gallery_item_meta_box_render( $post ) {
 	wp_nonce_field( 'atelier_gallery_item_meta_save', 'atelier_gallery_item_meta_nonce' );
+
+	$stylist_id = (int) get_post_meta( $post->ID, 'atelier_gallery_stylist_id', true );
+	$choices    = atelier_get_gallery_stylist_choices( $stylist_id );
 
 	$fields = array(
 		array(
@@ -170,6 +236,20 @@ function atelier_gallery_item_meta_box_render( $post ) {
 		. esc_html__( '本文（エディタ）はモーダルの説明文に表示されます。アイキャッチに作品写真を設定してください。', 'hair-salon-atelier' )
 		. '</p>';
 	echo '<table class="form-table" role="presentation"><tbody>';
+	echo '<tr><th scope="row"><label for="atelier_gallery_stylist_id">' . esc_html__( '担当スタイリスト', 'hair-salon-atelier' ) . '</label></th><td>';
+	echo '<select id="atelier_gallery_stylist_id" name="atelier_gallery_stylist_id">';
+	echo '<option value="0">' . esc_html__( '— 未選択 —', 'hair-salon-atelier' ) . '</option>';
+	foreach ( $choices as $choice ) {
+		printf(
+			'<option value="%1$d" %2$s>%3$s</option>',
+			(int) $choice['id'],
+			selected( $stylist_id, (int) $choice['id'], false ),
+			esc_html( (string) $choice['label'] )
+		);
+	}
+	echo '</select>';
+	echo '<p class="description">' . esc_html__( '選択すると表示名が自動で入力されます。作品タグは右サイドバーから設定できます。', 'hair-salon-atelier' ) . '</p>';
+	echo '</td></tr>';
 	foreach ( $fields as $f ) {
 		$value = (string) get_post_meta( $post->ID, $f['key'], true );
 		echo '<tr><th scope="row"><label for="' . esc_attr( $f['key'] ) . '">' . esc_html( $f['label'] ) . '</label></th><td>';
@@ -219,8 +299,282 @@ function atelier_gallery_item_meta_save( $post_id ) {
 		$value = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
 		update_post_meta( $post_id, $key, $value );
 	}
+
+	$stylist_id = isset( $_POST['atelier_gallery_stylist_id'] ) ? absint( wp_unslash( $_POST['atelier_gallery_stylist_id'] ) ) : 0;
+	update_post_meta( $post_id, 'atelier_gallery_stylist_id', $stylist_id );
+	if ( $stylist_id > 0 ) {
+		$display_name = atelier_get_stylist_display_name( $stylist_id );
+		if ( '' !== $display_name ) {
+			update_post_meta( $post_id, 'atelier_gallery_stylist', $display_name );
+		}
+	}
 }
 add_action( 'save_post_gallery_item', 'atelier_gallery_item_meta_save' );
+
+/**
+ * ギャラリー作品編集画面のスタイリスト選択肢。
+ *
+ * @param int $selected_id 現在選択中のユーザー ID。
+ * @return array<int, array{id: int, label: string}>
+ */
+function atelier_get_gallery_stylist_choices( $selected_id = 0 ) {
+	$selected_id = absint( $selected_id );
+	$by_id       = array();
+
+	foreach ( atelier_get_public_staff() as $user ) {
+		$staff = atelier_format_staff( $user );
+		$by_id[ (int) $user->ID ] = array(
+			'id'    => (int) $user->ID,
+			'label' => (string) $staff['name_ja'],
+		);
+	}
+
+	if ( $selected_id > 0 && ! isset( $by_id[ $selected_id ] ) ) {
+		$label = atelier_get_stylist_display_name( $selected_id );
+		if ( '' !== $label ) {
+			$by_id[ $selected_id ] = array(
+				'id'    => $selected_id,
+				'label' => $label,
+			);
+		}
+	}
+
+	return array_values( $by_id );
+}
+
+/**
+ * ラベルからギャラリータグの URL トークン（スラッグ）を取得。
+ *
+ * @param string $label タグ名（例: ハイライト）。
+ * @return string
+ */
+function atelier_gallery_tag_token( $label ) {
+	$label = trim( (string) $label );
+	if ( '' === $label ) {
+		return '';
+	}
+
+	$slug = sanitize_title( $label );
+	if ( '' !== $slug ) {
+		return $slug;
+	}
+
+	return 'tag-' . substr( md5( $label ), 0, 8 );
+}
+
+/**
+ * 既存タームがあればそのスラッグ、なければ生成トークンを返す。
+ *
+ * @param string $label タグ名。
+ * @return string
+ */
+function atelier_gallery_tag_token_for_label( $label ) {
+	$label = trim( (string) $label );
+	if ( '' === $label ) {
+		return '';
+	}
+
+	$term = get_term_by( 'name', $label, 'gallery_tag' );
+	if ( $term instanceof WP_Term && ! is_wp_error( $term ) ) {
+		return (string) $term->slug;
+	}
+
+	return atelier_gallery_tag_token( $label );
+}
+
+/**
+ * ギャラリー絞り込み URL のタグ用クエリキー。
+ *
+ * WordPress 予約変数 `tag`（投稿タグ）およびタクソノミー `gallery_tag` の
+ * query_var と衝突して 404 になるため、専用の別名を使う。
+ *
+ * @return string
+ */
+function atelier_gallery_filter_tag_query_var() {
+	return 'filter_tag';
+}
+
+/**
+ * タグトークンを URL 用に正規化する。
+ *
+ * @param string $token タグ名またはスラッグ。
+ * @return string
+ */
+function atelier_normalize_gallery_tag_token( $token ) {
+	$token = trim( rawurldecode( (string) $token ) );
+	if ( '' === $token ) {
+		return '';
+	}
+
+	$term = get_term_by( 'slug', $token, 'gallery_tag' );
+	if ( ! ( $term instanceof WP_Term ) || is_wp_error( $term ) ) {
+		$term = get_term_by( 'name', $token, 'gallery_tag' );
+	}
+	if ( $term instanceof WP_Term && ! is_wp_error( $term ) ) {
+		return (string) $term->slug;
+	}
+
+	$ascii_slug = sanitize_title( $token );
+	if ( '' !== $ascii_slug ) {
+		$term = get_term_by( 'slug', $ascii_slug, 'gallery_tag' );
+		if ( $term instanceof WP_Term && ! is_wp_error( $term ) ) {
+			return (string) $term->slug;
+		}
+		return $ascii_slug;
+	}
+
+	return atelier_gallery_tag_token( $token );
+}
+
+/**
+ * ギャラリー絞り込み URL を組み立てる。
+ *
+ * @param array{stylist_id?: int, tag?: string} $args 絞り込み条件。
+ * @return string
+ */
+function atelier_get_gallery_filter_url( $args = array() ) {
+	$base       = atelier_get_gallery_archive_url();
+	$stylist_id = isset( $args['stylist_id'] ) ? absint( $args['stylist_id'] ) : 0;
+	$tag        = isset( $args['tag'] ) ? atelier_normalize_gallery_tag_token( (string) $args['tag'] ) : '';
+	$tag_param  = atelier_gallery_filter_tag_query_var();
+	$query_args = array();
+
+	if ( $stylist_id > 0 ) {
+		$query_args['stylist'] = (string) $stylist_id;
+	}
+	if ( '' !== $tag ) {
+		$query_args[ $tag_param ] = $tag;
+	}
+
+	if ( empty( $query_args ) ) {
+		return $base;
+	}
+
+	return add_query_arg( $query_args, $base );
+}
+
+/**
+ * リクエストからギャラリー絞り込み条件を取得。
+ *
+ * @param array<string, mixed>|null $query クエリ配列（省略時は $_GET）。
+ * @return array{stylist_id: int, tag: string}
+ */
+function atelier_parse_gallery_filter_query( $query = null ) {
+	if ( null === $query ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$query = wp_unslash( $_GET );
+	}
+	if ( ! is_array( $query ) ) {
+		$query = array();
+	}
+
+	$tag_param  = atelier_gallery_filter_tag_query_var();
+	$stylist_id = isset( $query['stylist'] ) ? absint( $query['stylist'] ) : 0;
+	$tag_raw    = '';
+	if ( isset( $query[ $tag_param ] ) ) {
+		$tag_raw = (string) $query[ $tag_param ];
+	} elseif ( isset( $query['gallery_tag'] ) ) {
+		$tag_raw = (string) $query['gallery_tag'];
+	} elseif ( isset( $query['tag'] ) ) {
+		$tag_raw = (string) $query['tag'];
+	}
+
+	return array(
+		'stylist_id' => $stylist_id,
+		'tag'        => atelier_normalize_gallery_tag_token( $tag_raw ),
+	);
+}
+
+/**
+ * gallery アーカイブでフィルター用クエリが WP 本体のクエリ解釈と衝突して 404 になるのを防ぐ。
+ *
+ * @param array<string, mixed> $query_vars クエリ変数。
+ * @return array<string, mixed>
+ */
+function atelier_gallery_request_filter( $query_vars ) {
+	$post_type = isset( $query_vars['post_type'] ) ? (string) $query_vars['post_type'] : '';
+	if ( 'gallery_item' !== $post_type ) {
+		return $query_vars;
+	}
+
+	$tag_param = atelier_gallery_filter_tag_query_var();
+
+	if ( isset( $query_vars['tag'] ) ) {
+		if ( ! isset( $query_vars[ $tag_param ] ) ) {
+			$query_vars[ $tag_param ] = $query_vars['tag'];
+		}
+		unset( $query_vars['tag'] );
+	}
+
+	if ( isset( $query_vars['gallery_tag'] ) ) {
+		if ( ! isset( $query_vars[ $tag_param ] ) ) {
+			$query_vars[ $tag_param ] = $query_vars['gallery_tag'];
+		}
+		unset( $query_vars['gallery_tag'] );
+	}
+
+	return $query_vars;
+}
+add_filter( 'request', 'atelier_gallery_request_filter' );
+
+/**
+ * gallery_item の担当スタイリスト ID を解決（メタ未設定時は表示名から推定）。
+ *
+ * @param int $post_id 投稿 ID。
+ * @return int
+ */
+function atelier_resolve_gallery_stylist_id( $post_id ) {
+	$post_id = absint( $post_id );
+	if ( $post_id <= 0 ) {
+		return 0;
+	}
+
+	$stylist_id = (int) get_post_meta( $post_id, 'atelier_gallery_stylist_id', true );
+	if ( $stylist_id > 0 ) {
+		return $stylist_id;
+	}
+
+	$name = trim( (string) get_post_meta( $post_id, 'atelier_gallery_stylist', true ) );
+	if ( '' === $name ) {
+		return 0;
+	}
+
+	foreach ( atelier_get_public_staff() as $user ) {
+		$staff = atelier_format_staff( $user );
+		if ( $name === $staff['name_ja'] || ( '' !== $staff['name_en'] && $name === $staff['name_en'] ) ) {
+			return (int) $user->ID;
+		}
+	}
+
+	return 0;
+}
+
+/**
+ * gallery_item に紐づくタグスラッグ一覧。
+ *
+ * @param int $post_id 投稿 ID。
+ * @return array<int, string>
+ */
+function atelier_get_gallery_item_tag_slugs( $post_id ) {
+	$post_id = absint( $post_id );
+	if ( $post_id <= 0 ) {
+		return array();
+	}
+
+	$terms = get_the_terms( $post_id, 'gallery_tag' );
+	if ( ! is_array( $terms ) ) {
+		return array();
+	}
+
+	$slugs = array();
+	foreach ( $terms as $term ) {
+		if ( $term instanceof WP_Term ) {
+			$slugs[] = (string) $term->slug;
+		}
+	}
+
+	return $slugs;
+}
 
 /**
  * ギャラリーアーカイブ URL。
@@ -303,8 +657,8 @@ function atelier_get_gallery_items_all() {
  *
  * @param WP_Post $post 投稿。
  * @return array{
- *   id:int, title:string, category:string, subtitle:string, stylist:string, menu:string,
- *   img_url:string, img_alt:string, object_position:string
+ *   id:int, title:string, category:string, subtitle:string, stylist:string, stylist_id:int,
+ *   tag_slugs:array<int,string>, menu:string, img_url:string, img_alt:string, object_position:string
  * }
  */
 function atelier_format_gallery_item( $post ) {
@@ -321,6 +675,8 @@ function atelier_format_gallery_item( $post ) {
 		'category'        => (string) get_post_meta( $post->ID, 'atelier_gallery_category', true ),
 		'subtitle'        => (string) get_post_meta( $post->ID, 'atelier_gallery_subtitle', true ),
 		'stylist'         => (string) get_post_meta( $post->ID, 'atelier_gallery_stylist', true ),
+		'stylist_id'      => atelier_resolve_gallery_stylist_id( (int) $post->ID ),
+		'tag_slugs'       => atelier_get_gallery_item_tag_slugs( (int) $post->ID ),
 		'menu'            => (string) get_post_meta( $post->ID, 'atelier_gallery_menu', true ),
 		'img_url'         => (string) $img_attrs['url'],
 		'img_alt'         => (string) $img_attrs['alt'],

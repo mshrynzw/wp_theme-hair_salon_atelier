@@ -27,33 +27,48 @@ if ( 'full' === (string) $staff['photo_align'] ) {
 	$photo_cls .= ' staff-photo--full';
 }
 $skills = is_array( $staff['skills'] ) ? $staff['skills'] : array();
+$stylist_id = isset( $staff['id'] ) ? (int) $staff['id'] : 0;
+$gallery_url = $stylist_id > 0
+	? atelier_get_gallery_filter_url( array( 'stylist_id' => $stylist_id ) )
+	: atelier_get_gallery_archive_url();
 ?>
 <article
 	class="staff-card fade-up"
 	role="listitem"
 	<?php if ( '' !== $style ) : ?>style="<?php echo esc_attr( $style ); ?>"<?php endif; ?>
 >
-	<div class="<?php echo esc_attr( $photo_cls ); ?>">
-		<img
-			src="<?php echo esc_url( (string) $staff['photo_url'] ); ?>"
-			alt="<?php echo esc_attr( sprintf( '%s（%s）', (string) $staff['name_ja'], (string) $staff['role'] ) ); ?>"
-			loading="lazy"
-			decoding="async"
-			sizes="<?php echo esc_attr( $sizes ); ?>"
-		/>
-	</div>
-	<p class="staff-role"><?php echo esc_html( (string) $staff['role'] ); ?></p>
-	<?php if ( '' !== (string) $staff['name_en'] ) : ?>
-		<p class="staff-name-en"><?php echo esc_html( (string) $staff['name_en'] ); ?></p>
-	<?php endif; ?>
-	<p class="staff-name-ja"><?php echo esc_html( (string) $staff['name_ja'] ); ?></p>
-	<?php if ( '' !== (string) $staff['comment'] ) : ?>
-		<p class="staff-comment"><?php echo esc_html( (string) $staff['comment'] ); ?></p>
-	<?php endif; ?>
+	<a class="staff-card-main" href="<?php echo esc_url( $gallery_url ); ?>">
+		<div class="<?php echo esc_attr( $photo_cls ); ?>">
+			<img
+				src="<?php echo esc_url( (string) $staff['photo_url'] ); ?>"
+				alt="<?php echo esc_attr( sprintf( '%s（%s）', (string) $staff['name_ja'], (string) $staff['role'] ) ); ?>"
+				loading="lazy"
+				decoding="async"
+				sizes="<?php echo esc_attr( $sizes ); ?>"
+			/>
+		</div>
+		<p class="staff-role"><?php echo esc_html( (string) $staff['role'] ); ?></p>
+		<?php if ( '' !== (string) $staff['name_en'] ) : ?>
+			<p class="staff-name-en"><?php echo esc_html( (string) $staff['name_en'] ); ?></p>
+		<?php endif; ?>
+		<p class="staff-name-ja"><?php echo esc_html( (string) $staff['name_ja'] ); ?></p>
+		<?php if ( '' !== (string) $staff['comment'] ) : ?>
+			<p class="staff-comment"><?php echo esc_html( (string) $staff['comment'] ); ?></p>
+		<?php endif; ?>
+	</a>
 	<?php if ( ! empty( $skills ) ) : ?>
 		<div class="staff-skills">
-			<?php foreach ( $skills as $skill ) : ?>
-				<span class="skill-tag"><?php echo esc_html( (string) $skill ); ?></span>
+			<?php foreach ( $skills as $skill ) :
+				$skill_url = $stylist_id > 0
+					? atelier_get_gallery_filter_url(
+						array(
+							'stylist_id' => $stylist_id,
+							'tag'        => atelier_gallery_tag_token_for_label( (string) $skill ),
+						)
+					)
+					: atelier_get_gallery_archive_url();
+				?>
+				<a class="skill-tag" href="<?php echo esc_url( $skill_url ); ?>"><?php echo esc_html( (string) $skill ); ?></a>
 			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>

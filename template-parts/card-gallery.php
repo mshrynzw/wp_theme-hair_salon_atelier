@@ -33,6 +33,9 @@ $style = $delay > 0 ? sprintf( 'transition-delay: %.2fs;', $delay ) : '';
 
 $gallery_id = 'gallery-' . (int) $item['id'];
 $object_pos = (string) $item['object_position'];
+$stylist_id = isset( $item['stylist_id'] ) ? (int) $item['stylist_id'] : 0;
+$tag_slugs  = isset( $item['tag_slugs'] ) && is_array( $item['tag_slugs'] ) ? $item['tag_slugs'] : array();
+$filter_tags = implode( ' ', array_map( 'strval', $tag_slugs ) );
 $gallery_detail = array(
 	'category'            => (string) $item['category'],
 	'title'               => (string) $item['title'],
@@ -50,6 +53,8 @@ $gallery_detail = array(
 	<?php if ( '' !== $style ) : ?>style="<?php echo esc_attr( $style ); ?>"<?php endif; ?>
 	data-gallery-item
 	data-gallery-id="<?php echo esc_attr( $gallery_id ); ?>"
+	<?php if ( $stylist_id > 0 ) : ?>data-filter-stylist="<?php echo esc_attr( (string) $stylist_id ); ?>"<?php endif; ?>
+	<?php if ( '' !== $filter_tags ) : ?>data-filter-tags="<?php echo esc_attr( $filter_tags ); ?>"<?php endif; ?>
 	aria-haspopup="dialog"
 	aria-label="<?php echo esc_attr( sprintf( /* translators: %s: 作品タイトル */ __( '作品「%s」を開く', 'hair-salon-atelier' ), (string) $item['title'] ) ); ?>"
 >
