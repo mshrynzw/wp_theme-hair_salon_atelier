@@ -48,6 +48,17 @@ if (! function_exists('get_user_meta')) {
 	}
 }
 
+if (! function_exists('get_theme_mod')) {
+	/**
+	 * @param string $name    Setting name.
+	 * @param mixed  $default Default value.
+	 * @return mixed
+	 */
+	function get_theme_mod($name, $default = false) {
+		return $default;
+	}
+}
+
 if (! function_exists('esc_html')) {
 	function esc_html($text): string {
 		return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

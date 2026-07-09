@@ -492,6 +492,10 @@ function atelier_default( $key ) {
 			'atelier_hero_subtitle'            => "髪という素材を通じて、あなたの美しさを\nより深く引き出す。技術と芸術の交点に、\n私たちのアトリエがあります。",
 			'atelier_hero_cta_primary_label'   => 'RESERVE',
 			'atelier_hero_cta_secondary_label' => 'GALLERY を見る',
+			// トップページ.
+			'atelier_front_gallery_grid_gap'   => '0.5',
+			// GALLERY アーカイブ.
+			'atelier_gallery_archive_grid_gap' => '0.5',
 			// サブヒーロー / Statement.
 			'atelier_statement_eyebrow'        => 'Our Philosophy',
 			'atelier_statement_title_html'     => "髪を切ることは、\n<em>物語を編むこと</em>",

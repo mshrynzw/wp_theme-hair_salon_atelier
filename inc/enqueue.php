@@ -90,6 +90,14 @@ function atelier_enqueue_assets() {
 			true
 		);
 	}
+
+	if ( is_front_page() && wp_style_is( 'atelier-app', 'enqueued' ) ) {
+		wp_add_inline_style( 'atelier-app', atelier_get_front_gallery_grid_gap_css() );
+	}
+
+	if ( is_post_type_archive( 'gallery_item' ) && wp_style_is( 'atelier-app', 'enqueued' ) ) {
+		wp_add_inline_style( 'atelier-app', atelier_get_gallery_archive_grid_gap_css() );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'atelier_enqueue_assets', 20 );
 

@@ -509,7 +509,7 @@ body {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: auto;
-  gap: 0.5rem;
+  gap: var(--atelier-gallery-grid-gap, 0.5rem);
   margin-top: 4rem;
 }
 
@@ -517,7 +517,7 @@ body {
 .gallery-archive-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
+  gap: var(--atelier-gallery-archive-grid-gap, 0.5rem);
   margin-top: 3rem;
 }
 

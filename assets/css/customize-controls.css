@@ -1,0 +1,16 @@
+.atelier-gap-rem-control__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.atelier-gap-rem-control__row input[type="number"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.atelier-gap-rem-control__reset {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}

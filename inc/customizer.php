@@ -13,6 +13,92 @@ defined( 'ABSPATH' ) || exit;
  * @param WP_Customize_Manager $wp_customize Manager。
  */
 function atelier_customize_register( $wp_customize ) {
+	require_once get_theme_file_path( '/inc/customize/class-atelier-customize-gap-rem-control.php' );
+
+	/* -----------------------------------------------------------------
+	 * Section: トップページ
+	 * -----------------------------------------------------------------*/
+	$wp_customize->add_section(
+		'atelier_front_page',
+		array(
+			'title'       => __( 'トップページ', 'hair-salon-atelier' ),
+			'description' => __( 'トップページのレイアウト調整。', 'hair-salon-atelier' ),
+			'priority'    => 34,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'atelier_front_gallery_grid_gap',
+		array(
+			'default'           => atelier_get_default_gap_rem( 'atelier_front_gallery_grid_gap' ),
+			'sanitize_callback' => 'atelier_sanitize_front_gallery_grid_gap',
+			'transport'         => 'postMessage',
+		)
+	);
+	$wp_customize->add_control(
+		new Atelier_Customize_Gap_Rem_Control(
+			$wp_customize,
+			'atelier_front_gallery_grid_gap',
+			array(
+				'label'       => __( 'GALLERY グリッドの gap（rem）', 'hair-salon-atelier' ),
+				'default_rem' => atelier_get_default_gap_rem( 'atelier_front_gallery_grid_gap' ),
+				'description' => sprintf(
+					/* translators: %s: default gap value in rem */
+					__( 'デフォルト: %srem。「デフォルトに戻す」ボタンで初期値に戻せます。', 'hair-salon-atelier' ),
+					(string) atelier_get_default_gap_rem( 'atelier_front_gallery_grid_gap' )
+				),
+				'section'     => 'atelier_front_page',
+				'input_attrs' => array(
+					'min'  => 0,
+					'max'  => 3,
+					'step' => 0.05,
+				),
+			)
+		)
+	);
+
+	/* -----------------------------------------------------------------
+	 * Section: GALLERY アーカイブ
+	 * -----------------------------------------------------------------*/
+	$wp_customize->add_section(
+		'atelier_gallery_archive',
+		array(
+			'title'       => __( 'GALLERY アーカイブ', 'hair-salon-atelier' ),
+			'description' => __( 'GALLERY 一覧ページのレイアウト調整。', 'hair-salon-atelier' ),
+			'priority'    => 33,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'atelier_gallery_archive_grid_gap',
+		array(
+			'default'           => atelier_get_default_gap_rem( 'atelier_gallery_archive_grid_gap' ),
+			'sanitize_callback' => 'atelier_sanitize_gallery_archive_grid_gap',
+			'transport'         => 'postMessage',
+		)
+	);
+	$wp_customize->add_control(
+		new Atelier_Customize_Gap_Rem_Control(
+			$wp_customize,
+			'atelier_gallery_archive_grid_gap',
+			array(
+				'label'       => __( 'GALLERY グリッドの gap（rem）', 'hair-salon-atelier' ),
+				'default_rem' => atelier_get_default_gap_rem( 'atelier_gallery_archive_grid_gap' ),
+				'description' => sprintf(
+					/* translators: %s: default gap value in rem */
+					__( 'デフォルト: %srem。「デフォルトに戻す」ボタンで初期値に戻せます。', 'hair-salon-atelier' ),
+					(string) atelier_get_default_gap_rem( 'atelier_gallery_archive_grid_gap' )
+				),
+				'section'     => 'atelier_gallery_archive',
+				'input_attrs' => array(
+					'min'  => 0,
+					'max'  => 3,
+					'step' => 0.05,
+				),
+			)
+		)
+	);
+
 	/* -----------------------------------------------------------------
 	 * Section: ヒーロー
 	 * -----------------------------------------------------------------*/
@@ -305,6 +391,146 @@ function atelier_customize_register( $wp_customize ) {
 	);
 }
 add_action( 'customize_register', 'atelier_customize_register' );
+
+/**
+ * gap（rem）のデフォルト値を取得する。
+ *
+ * @param string $default_key atelier_default() のキー。
+ * @return float
+ */
+function atelier_get_default_gap_rem( $default_key ) {
+	$raw = atelier_default( $default_key );
+	if ( ! is_numeric( $raw ) ) {
+		return 0.5;
+	}
+
+	return round( max( 0.0, min( 3.0, (float) $raw ) ), 2 );
+}
+
+/**
+ * gap（rem）のサニタイズ。0〜3rem にクランプし、小数第2位まで。
+ *
+ * @param mixed  $value       入力値。
+ * @param string $default_key atelier_default() のキー。
+ * @return float
+ */
+function atelier_sanitize_gap_rem_for_key( $value, $default_key ) {
+	$default = atelier_get_default_gap_rem( $default_key );
+	if ( ! is_numeric( $value ) ) {
+		return $default;
+	}
+
+	$gap = (float) $value;
+	return round( max( 0.0, min( 3.0, $gap ) ), 2 );
+}
+
+/**
+ * トップページ GALLERY gap 用サニタイズ。
+ *
+ * @param mixed $value 入力値。
+ * @return float
+ */
+function atelier_sanitize_front_gallery_grid_gap( $value ) {
+	return atelier_sanitize_gap_rem_for_key( $value, 'atelier_front_gallery_grid_gap' );
+}
+
+/**
+ * GALLERY アーカイブ gap 用サニタイズ。
+ *
+ * @param mixed $value 入力値。
+ * @return float
+ */
+function atelier_sanitize_gallery_archive_grid_gap( $value ) {
+	return atelier_sanitize_gap_rem_for_key( $value, 'atelier_gallery_archive_grid_gap' );
+}
+
+/**
+ * gap（rem）のサニタイズ（トップページ GALLERY 向けエイリアス）。
+ *
+ * @param mixed $value 入力値。
+ * @return float
+ */
+function atelier_sanitize_gap_rem( $value ) {
+	return atelier_sanitize_front_gallery_grid_gap( $value );
+}
+
+/**
+ * theme_mod から gap（rem）を取得する。
+ *
+ * @param string $setting_id  設定 ID。
+ * @param string $default_key atelier_default() のキー。
+ * @return float
+ */
+function atelier_get_gap_rem_theme_mod( $setting_id, $default_key ) {
+	$raw = get_theme_mod( $setting_id, atelier_default( $default_key ) );
+	return atelier_sanitize_gap_rem_for_key( $raw, $default_key );
+}
+
+/**
+ * トップページ GALLERY グリッド gap のデフォルト値（rem）。
+ *
+ * @return float
+ */
+function atelier_get_default_front_gallery_grid_gap_rem() {
+	return atelier_get_default_gap_rem( 'atelier_front_gallery_grid_gap' );
+}
+
+/**
+ * トップページ GALLERY グリッドの gap（rem）。
+ *
+ * @return float
+ */
+function atelier_get_front_gallery_grid_gap_rem() {
+	return atelier_get_gap_rem_theme_mod( 'atelier_front_gallery_grid_gap', 'atelier_front_gallery_grid_gap' );
+}
+
+/**
+ * GALLERY アーカイブ グリッドの gap（rem）。
+ *
+ * @return float
+ */
+function atelier_get_gallery_archive_grid_gap_rem() {
+	return atelier_get_gap_rem_theme_mod( 'atelier_gallery_archive_grid_gap', 'atelier_gallery_archive_grid_gap' );
+}
+
+/**
+ * トップページ GALLERY グリッド用 CSS 変数のインラインスタイル。
+ *
+ * @return string
+ */
+function atelier_get_front_gallery_grid_gap_css() {
+	$gap = atelier_get_front_gallery_grid_gap_rem();
+	return ':root { --atelier-gallery-grid-gap: ' . $gap . 'rem; }';
+}
+
+/**
+ * GALLERY アーカイブ グリッド用 CSS 変数のインラインスタイル。
+ *
+ * @return string
+ */
+function atelier_get_gallery_archive_grid_gap_css() {
+	$gap = atelier_get_gallery_archive_grid_gap_rem();
+	return ':root { --atelier-gallery-archive-grid-gap: ' . $gap . 'rem; }';
+}
+
+/**
+ * カスタマイザープレビューで gap をライブ反映する。
+ */
+function atelier_customize_preview_init() {
+	$preview_path = get_theme_file_path( '/assets/js/customize-preview.js' );
+	if ( ! file_exists( $preview_path ) ) {
+		return;
+	}
+
+	wp_enqueue_script(
+		'atelier-customize-preview',
+		get_theme_file_uri( '/assets/js/customize-preview.js' ),
+		array( 'customize-preview', 'jquery' ),
+		(string) filemtime( $preview_path ),
+		true
+	);
+}
+add_action( 'customize_preview_init', 'atelier_customize_preview_init' );
 
 /**
  * サイト基本情報のカスタムロゴコントロール文言を調整する。
