@@ -223,12 +223,6 @@ function atelier_customize_register( $wp_customize ) {
 			'type'     => 'url',
 			'sanitize' => 'esc_url_raw',
 		),
-		'atelier_sns_line_url'    => array(
-			'default'  => atelier_default( 'atelier_sns_line_url' ),
-			'label'    => __( 'LINE 公式アカウント URL', 'hair-salon-atelier' ),
-			'type'     => 'url',
-			'sanitize' => 'esc_url_raw',
-		),
 	);
 	foreach ( $sns_settings as $id => $cfg ) {
 		atelier_customize_add( $wp_customize, 'atelier_sns', $id, $cfg );
@@ -250,6 +244,12 @@ function atelier_customize_register( $wp_customize ) {
 		'atelier_reserve_hotpepper_url' => array(
 			'default'  => atelier_default( 'atelier_reserve_hotpepper_url' ),
 			'label'    => __( 'HOT PEPPER Beauty URL', 'hair-salon-atelier' ),
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
+		'atelier_sns_line_url' => array(
+			'default'  => atelier_default( 'atelier_sns_line_url' ),
+			'label'    => __( 'LINE 公式アカウント URL', 'hair-salon-atelier' ),
 			'type'     => 'url',
 			'sanitize' => 'esc_url_raw',
 		),
