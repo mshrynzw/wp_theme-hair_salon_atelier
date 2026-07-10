@@ -15,7 +15,7 @@ if ( empty( $trail ) ) {
 }
 ?>
 <nav class="breadcrumb" aria-label="<?php esc_attr_e( 'パンくずリスト', 'hair-salon-atelier' ); ?>">
-	<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Top', 'hair-salon-atelier' ); ?></a>
+	<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'TOP', 'hair-salon-atelier' ); ?></a>
 	<?php foreach ( $trail as $node ) : ?>
 		<span class="breadcrumb-sep">/</span>
 		<?php if ( ! empty( $node['url'] ) ) : ?>

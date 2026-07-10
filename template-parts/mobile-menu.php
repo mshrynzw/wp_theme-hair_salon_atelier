@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 	>✕</button>
 
 	<nav class="mobile-menu-nav" aria-label="<?php esc_attr_e( 'モバイルナビゲーション', 'hair-salon-atelier' ); ?>">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Top', 'hair-salon-atelier' ); ?></a>
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'TOP', 'hair-salon-atelier' ); ?></a>
 		<?php atelier_render_primary_nav_links( array( 'title_case' => true ) ); ?>
 		<a href="#" class="hero-cta-primary" data-reserve-open data-mobile-menu-close>RESERVE</a>
 	</nav>
