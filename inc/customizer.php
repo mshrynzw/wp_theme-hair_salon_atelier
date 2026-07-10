@@ -544,7 +544,7 @@ function atelier_customize_site_identity_logo( $wp_customize ) {
 	}
 
 	$control->label       = atelier_get_custom_logo_label();
-	$control->description = __( '透明背景の PNG または SVG を推奨します。', 'hair-salon-atelier' );
+	$control->description = __( '透明背景の PNG または SVG を推奨します。ロゴを設定した場合、サイトのタイトルとキャッチフレーズは非表示になります。', 'hair-salon-atelier' );
 }
 add_action( 'customize_register', 'atelier_customize_site_identity_logo', 20 );
 
