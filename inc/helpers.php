@@ -104,6 +104,50 @@ function atelier_is_gallery_context() {
 }
 
 /**
+ * CPT アーカイブ用のドキュメントタイトル（未対応なら null）。
+ *
+ * 管理画面ラベルは日本語のまま、フロントの <title> だけ英語にする。
+ *
+ * @param string $post_type Post type slug.
+ * @return string|null
+ */
+function atelier_get_cpt_archive_document_title( $post_type ) {
+	$titles = array(
+		'menu_item'    => __( 'Menu', 'hair-salon-atelier' ),
+		'gallery_item' => __( 'Gallery', 'hair-salon-atelier' ),
+	);
+
+	return isset( $titles[ $post_type ] ) ? $titles[ $post_type ] : null;
+}
+
+/**
+ * CPT アーカイブの <title> を英語表記にする。
+ *
+ * @param array<string, string> $parts Title parts.
+ * @return array<string, string>
+ */
+function atelier_document_title_parts( $parts ) {
+	if ( ! is_array( $parts ) ) {
+		return $parts;
+	}
+
+	$post_type = '';
+	if ( is_post_type_archive( 'menu_item' ) ) {
+		$post_type = 'menu_item';
+	} elseif ( is_post_type_archive( 'gallery_item' ) ) {
+		$post_type = 'gallery_item';
+	}
+
+	$title = atelier_get_cpt_archive_document_title( $post_type );
+	if ( null !== $title ) {
+		$parts['title'] = $title;
+	}
+
+	return $parts;
+}
+add_filter( 'document_title_parts', 'atelier_document_title_parts' );
+
+/**
  * STAFF 系の表示中かを判定（page-staff.php 用テンプレに使う想定）。
  *
  * @return bool
