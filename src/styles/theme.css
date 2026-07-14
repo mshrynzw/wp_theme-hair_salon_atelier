@@ -43,15 +43,28 @@
 /* ── BASE（reset を含む。Tailwind v4 の Preflight に上書きする要素のみ） ── */
 html {
   scroll-behavior: smooth;
+  /* WebGL 未初期化時／reduced-motion 時のフォールバック（海底に近いトーン） */
+  background: #d1d8e0;
 }
 
 body {
   font-family: "Zen Kaku Gothic New", sans-serif;
   font-weight: 300;
-  background: #fefefe;
+  background: transparent;
   color: var(--color-charcoal);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* 全画面波紋（Three.js）。背面に固定し、水色セクションの透過で見せる */
+.water-bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 /* ===========================================================
@@ -462,7 +475,7 @@ body {
 /* ── STATEMENT SECTION ── */
 #statement {
   padding: 10rem 3rem;
-  background: #fff;
+  background: transparent;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8rem;
@@ -502,7 +515,7 @@ body {
 /* ── GALLERY ── */
 #gallery {
   padding: 8rem 3rem;
-  background: var(--color-cream);
+  background: transparent;
 }
 
 .gallery-grid {
@@ -816,7 +829,7 @@ body {
 /* ── STAFF ── */
 #staff {
   padding: 8rem 3rem;
-  background: #fff;
+  background: transparent;
 }
 
 .staff-grid {
@@ -952,7 +965,7 @@ body {
 /* スタッフ紹介サブページ */
 #staff.staff-sub {
   padding: 0 3rem 8rem;
-  background: #fff;
+  background: transparent;
 }
 #staff.staff-sub .staff-grid {
   margin-top: 3rem;
@@ -1194,7 +1207,7 @@ body {
 /* ── NEWS / BLOG ── */
 #news {
   padding: 8rem 3rem;
-  background: var(--color-white);
+  background: transparent;
 }
 
 .news-grid {
@@ -1516,7 +1529,7 @@ body {
 /* ── 投稿詳細（single.php 用：sample-html にない最小限の組版） ── */
 .single-post-article {
   padding: 7rem 3rem 6rem;
-  background: var(--color-white);
+  background: transparent;
 }
 
 .single-post-inner {
@@ -2055,7 +2068,7 @@ body {
 /* ── RESERVE SECTION ── */
 #reserve-cta {
   padding: 10rem 3rem;
-  background: var(--color-cream);
+  background: transparent;
   text-align: center;
 }
 

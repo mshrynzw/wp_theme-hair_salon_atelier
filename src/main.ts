@@ -21,6 +21,17 @@ const ready = (cb: () => void): void => {
 };
 
 ready(() => {
+  void import('./water-background')
+    .then(({ initWaterBackground }) => {
+      try {
+        initWaterBackground();
+      } catch (error) {
+        console.warn('[atelier] water background failed to init', error);
+      }
+    })
+    .catch((error: unknown) => {
+      console.warn('[atelier] water background failed to load', error);
+    });
   initHeader();
   initMobileMenu();
   initFadeUp();

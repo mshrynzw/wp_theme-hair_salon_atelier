@@ -20,6 +20,6 @@
     "noEmit": true,
     "verbatimModuleSyntax": false
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "vite.config.ts"],
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "vite.config.ts", "vitest.config.ts", "tests/**/*.ts"],
   "exclude": ["node_modules", "dist", "sample-html"]
 }

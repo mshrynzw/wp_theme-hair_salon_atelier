@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
+<canvas id="water-bg" class="water-bg-canvas" aria-hidden="true"></canvas>
+
 <header id="header" role="banner">
 	<?php atelier_render_site_logo( array( 'variant' => 'header' ) ); ?>
 
