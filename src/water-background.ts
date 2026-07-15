@@ -188,12 +188,12 @@ export function initWaterBackground(
   });
 
   const waterUi = {
-    color: "#f5f9ff",
+    color: "#ffffff",
     opacity: 0.125,
   };
-  const waterOpacityRange = { min: 0.0625, max: 0.125 };
+  const waterOpacityRange = { min: 0.125, max: 0.25 };
   const seabedUi = {
-    color: "#d1d8e0",
+    color: "#ededed",
   };
   const syncWaterBackground = (): void => {
     const c = new THREE.Color(waterUi.color);
@@ -209,8 +209,7 @@ export function initWaterBackground(
   seabedMaterial.color.set(seabedUi.color);
 
   let opacityTarget = waterUi.opacity;
-  let nextOpacityRetargetAt =
-    clock.getElapsedTime() + sampleInRange(1.2, 3.5);
+  let nextOpacityRetargetAt = clock.getElapsedTime() + sampleInRange(1.2, 3.5);
 
   gui
     .addColor(waterUi, "color")
@@ -451,7 +450,10 @@ export function initWaterBackground(
     waterMaterial.uniforms.u_time.value = elapsed;
 
     if (elapsed >= nextOpacityRetargetAt) {
-      opacityTarget = sampleInRange(waterOpacityRange.min, waterOpacityRange.max);
+      opacityTarget = sampleInRange(
+        waterOpacityRange.min,
+        waterOpacityRange.max,
+      );
       nextOpacityRetargetAt = elapsed + sampleInRange(1.2, 3.5);
     }
     const opacityBlend = 1 - Math.exp(-2.4 * Math.max(delta, 0));
