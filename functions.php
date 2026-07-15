@@ -8,6 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once get_theme_file_path( '/inc/helpers.php' );
+require_once get_theme_file_path( '/inc/colors.php' );
 require_once get_theme_file_path( '/inc/nav-menus.php' );
 require_once get_theme_file_path( '/inc/enqueue.php' );
 require_once get_theme_file_path( '/inc/customizer.php' );

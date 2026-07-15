@@ -27,7 +27,72 @@ export type WaterBackgroundOptions = {
   reducedMotion?: boolean;
   /** GUI を強制表示（テスト・デバッグ用） */
   forceGui?: boolean;
+  /** 水面ティント（#rrggbb）。省略時はテーマ既定または localize */
+  waterColor?: string;
+  /** 海底色（#rrggbb）。省略時はテーマ既定または localize */
+  seabedColor?: string;
 };
+
+export type WaterThemeColors = {
+  water: string;
+  seabed: string;
+};
+
+export const DEFAULT_WATER_COLOR = "#ffffff";
+export const DEFAULT_SEABED_COLOR = "#ededed";
+
+export type AtelierWaterApi = {
+  setColors: (colors: Partial<WaterThemeColors>) => void;
+  getColors: () => WaterThemeColors;
+};
+
+declare global {
+  interface Window {
+    atelierThemeColors?: Partial<WaterThemeColors>;
+    __atelierWater?: AtelierWaterApi;
+  }
+}
+
+/** #rgb / #rrggbb を小文字 #rrggbb に正規化。失敗時は fallback → 最終既定。 */
+export function normalizeCssHexColor(
+  value: string | undefined | null,
+  fallback: string,
+): string {
+  const candidates = [value ?? "", fallback, DEFAULT_WATER_COLOR];
+  for (const candidate of candidates) {
+    const raw = candidate.trim();
+    const short = raw.match(/^#([0-9a-fA-F]{3})$/);
+    if (short) {
+      const h = short[1];
+      return `#${h[0]}${h[0]}${h[1]}${h[1]}${h[2]}${h[2]}`.toLowerCase();
+    }
+    const long = raw.match(/^#([0-9a-fA-F]{6})$/);
+    if (long) {
+      return `#${long[1]}`.toLowerCase();
+    }
+  }
+  return DEFAULT_WATER_COLOR;
+}
+
+/**
+ * options / window.atelierThemeColors / 既定値から水面・海底色を解決する。
+ */
+export function resolveWaterThemeColors(
+  options: Pick<WaterBackgroundOptions, "waterColor" | "seabedColor"> = {},
+  localized: Partial<WaterThemeColors> | undefined =
+    typeof window !== "undefined" ? window.atelierThemeColors : undefined,
+): WaterThemeColors {
+  return {
+    water: normalizeCssHexColor(
+      options.waterColor ?? localized?.water,
+      DEFAULT_WATER_COLOR,
+    ),
+    seabed: normalizeCssHexColor(
+      options.seabedColor ?? localized?.seabed,
+      DEFAULT_SEABED_COLOR,
+    ),
+  };
+}
 
 /**
  * `?water-gui=1` があるとき lil-gui を表示する。
@@ -187,13 +252,14 @@ export function initWaterBackground(
     },
   });
 
+  const themeColors = resolveWaterThemeColors(options);
   const waterUi = {
-    color: "#ffffff",
+    color: themeColors.water,
     opacity: 0.125,
   };
   const waterOpacityRange = { min: 0.125, max: 0.25 };
   const seabedUi = {
-    color: "#ededed",
+    color: themeColors.seabed,
   };
   const syncWaterBackground = (): void => {
     const c = new THREE.Color(waterUi.color);
@@ -204,9 +270,30 @@ export function initWaterBackground(
       waterUi.opacity,
     );
   };
+  const syncSeabedColor = (): void => {
+    seabedMaterial.color.set(seabedUi.color);
+  };
   waterUi.opacity = sampleInRange(waterOpacityRange.min, waterOpacityRange.max);
   syncWaterBackground();
-  seabedMaterial.color.set(seabedUi.color);
+  syncSeabedColor();
+
+  const waterApi: AtelierWaterApi = {
+    setColors: (colors) => {
+      if (colors.water != null) {
+        waterUi.color = normalizeCssHexColor(colors.water, waterUi.color);
+        syncWaterBackground();
+      }
+      if (colors.seabed != null) {
+        seabedUi.color = normalizeCssHexColor(colors.seabed, seabedUi.color);
+        syncSeabedColor();
+      }
+    },
+    getColors: () => ({
+      water: waterUi.color,
+      seabed: seabedUi.color,
+    }),
+  };
+  window.__atelierWater = waterApi;
 
   let opacityTarget = waterUi.opacity;
   let nextOpacityRetargetAt = clock.getElapsedTime() + sampleInRange(1.2, 3.5);
@@ -231,9 +318,7 @@ export function initWaterBackground(
   gui
     .addColor(seabedUi, "color")
     .name("海底の色")
-    .onChange(() => {
-      seabedMaterial.color.set(seabedUi.color);
-    });
+    .onChange(syncSeabedColor);
 
   const waterMesh = new THREE.Mesh(geometry, waterMaterial);
   waterMesh.position.z = 0;
@@ -501,6 +586,9 @@ export function initWaterBackground(
     window.removeEventListener("resize", handleResize);
     window.removeEventListener("keydown", handleGuiToggle);
     window.cancelAnimationFrame(rafId);
+    if (window.__atelierWater === waterApi) {
+      delete window.__atelierWater;
+    }
     scene.remove(waterMesh);
     scene.remove(seabedMesh);
     geometry.dispose();

@@ -59,6 +59,36 @@ if (! function_exists('get_theme_mod')) {
 	}
 }
 
+if (! function_exists('sanitize_hex_color')) {
+	/**
+	 * @param string $color Color string.
+	 * @return string|null
+	 */
+	function sanitize_hex_color($color) {
+		$color = trim((string) $color);
+		if (preg_match('/^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6})$/', $color)) {
+			return $color;
+		}
+		return null;
+	}
+}
+
+if (! function_exists('sanitize_text_field')) {
+	function sanitize_text_field($str): string {
+		$str = (string) $str;
+		$str = strip_tags($str);
+		$str = preg_replace('/[\r\n\t]+/', ' ', $str);
+		return trim($str);
+	}
+}
+
+if (! function_exists('sanitize_key')) {
+	function sanitize_key($key): string {
+		$key = strtolower((string) $key);
+		return preg_replace('/[^a-z0-9_\-]/', '', $key) ?? '';
+	}
+}
+
 if (! function_exists('esc_html')) {
 	function esc_html($text): string {
 		return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -177,5 +207,6 @@ if (! function_exists('wp_strip_all_tags')) {
 }
 
 require_once dirname(__DIR__, 3) . '/inc/helpers.php';
+require_once dirname(__DIR__, 3) . '/inc/colors.php';
 require_once dirname(__DIR__, 3) . '/inc/customizer.php';
 require_once dirname(__DIR__, 3) . '/inc/staff.php';

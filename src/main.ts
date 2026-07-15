@@ -22,9 +22,13 @@ const ready = (cb: () => void): void => {
 
 ready(() => {
   void import('./water-background')
-    .then(({ initWaterBackground }) => {
+    .then(({ initWaterBackground, resolveWaterThemeColors }) => {
       try {
-        initWaterBackground();
+        const themeColors = resolveWaterThemeColors();
+        initWaterBackground({
+          waterColor: themeColors.water,
+          seabedColor: themeColors.seabed,
+        });
       } catch (error) {
         console.warn('[atelier] water background failed to init', error);
       }

@@ -14,3 +14,35 @@
   flex: 0 0 auto;
   white-space: nowrap;
 }
+
+.atelier-color-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.atelier-color-presets__apply-row,
+.atelier-color-presets__save-row,
+.atelier-color-presets__actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.atelier-color-presets__select,
+.atelier-color-presets__name {
+  flex: 1 1 10rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.atelier-color-presets__actions-row .button {
+  flex: 1 1 auto;
+}
+
+.atelier-color-presets__hint {
+  display: block;
+  margin: 0;
+}

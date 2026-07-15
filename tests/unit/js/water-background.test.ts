@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  DEFAULT_SEABED_COLOR,
+  DEFAULT_WATER_COLOR,
   WATER_CANVAS_ID,
   ensureWaterCanvas,
   initWaterBackground,
   isWaterGuiEnabled,
+  normalizeCssHexColor,
+  resolveWaterThemeColors,
   sampleInRange,
 } from '../../../src/water-background';
 
@@ -68,5 +72,40 @@ describe('initWaterBackground', () => {
 
     expect(cleanup).toBeNull();
     expect(document.getElementById(WATER_CANVAS_ID)).toBeNull();
+  });
+});
+
+describe('normalizeCssHexColor', () => {
+  it('normalizes short and long hex', () => {
+    expect(normalizeCssHexColor('#abc', DEFAULT_WATER_COLOR)).toBe('#aabbcc');
+    expect(normalizeCssHexColor('#ABCDEF', DEFAULT_WATER_COLOR)).toBe('#abcdef');
+  });
+
+  it('falls back when invalid', () => {
+    expect(normalizeCssHexColor('nope', DEFAULT_SEABED_COLOR)).toBe(
+      DEFAULT_SEABED_COLOR,
+    );
+  });
+});
+
+describe('resolveWaterThemeColors', () => {
+  it('prefers options over localized values', () => {
+    const colors = resolveWaterThemeColors(
+      { waterColor: '#112233', seabedColor: '#445566' },
+      { water: '#aaaaaa', seabed: '#bbbbbb' },
+    );
+
+    expect(colors).toEqual({ water: '#112233', seabed: '#445566' });
+  });
+
+  it('uses localized values then defaults', () => {
+    expect(resolveWaterThemeColors({}, { water: '#fedcba' })).toEqual({
+      water: '#fedcba',
+      seabed: DEFAULT_SEABED_COLOR,
+    });
+    expect(resolveWaterThemeColors({}, undefined)).toEqual({
+      water: DEFAULT_WATER_COLOR,
+      seabed: DEFAULT_SEABED_COLOR,
+    });
   });
 });

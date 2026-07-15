@@ -89,6 +89,18 @@ function atelier_enqueue_assets() {
 			(string) filemtime( $js_path ),
 			true
 		);
+		wp_localize_script(
+			'atelier-main',
+			'atelierThemeColors',
+			atelier_get_theme_colors_for_js()
+		);
+	}
+
+	if ( wp_style_is( 'atelier-app', 'enqueued' ) ) {
+		$color_css = atelier_get_color_palette_css();
+		if ( '' !== $color_css ) {
+			wp_add_inline_style( 'atelier-app', $color_css );
+		}
 	}
 
 	if ( is_front_page() && wp_style_is( 'atelier-app', 'enqueued' ) ) {

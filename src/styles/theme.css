@@ -28,6 +28,7 @@
 
 /* ── 既存コンポーネント用の CSS 変数（var(--color-charcoal) などで参照） ── */
 :root {
+  --atelier-page-bg: #ffffff;
   --color-black: #0a0a0a;
   --color-white: #fefefe;
   --color-charcoal: #1a1a1a;
@@ -43,8 +44,8 @@
 /* ── BASE（reset を含む。Tailwind v4 の Preflight に上書きする要素のみ） ── */
 html {
   scroll-behavior: smooth;
-  /* WebGL 未初期化時／reduced-motion 時のフォールバック（海底に近いトーン） */
-  background: #d1d8e0;
+  /* WebGL 未初期化時／reduced-motion 時のフォールバック（カスタマイザーで上書き可） */
+  background: var(--atelier-page-bg);
 }
 
 body {
