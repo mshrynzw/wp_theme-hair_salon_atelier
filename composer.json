@@ -1,7 +1,7 @@
 {
   "name": "shoji/wp-theme-hair-salon-atelier",
   "description": "WordPress theme for the Hair Salon Atelier demo site.",
-  "license": "GPL-2.0-or-later",
+  "license": "GPL-3.0-only",
   "scripts": {
     "test": [
       "@test:unit"

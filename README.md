@@ -119,4 +119,4 @@ composer test:integration
 
 ## ライセンス
 
-GPL v2 or later
+GNU General Public License v3
