@@ -4,6 +4,8 @@
 `sample-html/` の静的デザイン（NEWS / MENU / STAFF / GALLERY）を WordPress 化したもので、
 フロントエンドビルドには Vite + TypeScript + Tailwind CSS v4 を使用します。
 
+<img width="1200" height="824" alt="image" src="https://github.com/user-attachments/assets/079cc73d-77f0-4fe7-bc77-f6c3b797c88a" />
+
 ## 前提環境
 
 - WordPress: 6.9 系（Local by Flywheel を想定）
